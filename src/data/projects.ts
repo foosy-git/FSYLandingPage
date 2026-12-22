@@ -1,0 +1,212 @@
+/**
+ * Portfolio Catalog & Profile Data
+ * --------------------------------
+ * To add a new project in the future, append a new object to the `PROJECTS`
+ * array below and redeploy.
+ *
+ * Fields:
+ *  - tier: 'flagship' (featured full showcase) | 'experiment' (compact sandbox grid)
+ *  - category: 'Data & Analytics' | 'Geospatial' | 'Media & Education' | 'Consumer Utility'
+ *  - visual: 'dataviz' | 'nearby' | 'tellmehow' | 'foodchooser' | 'generic'
+ */
+
+export type ProjectTier = 'flagship' | 'experiment';
+
+export type ProjectCategory =
+  | 'Data & Analytics'
+  | 'Geospatial'
+  | 'Media & Education'
+  | 'Consumer Utility';
+
+export type ProjectVisualKey =
+  | 'dataviz'
+  | 'nearby'
+  | 'tellmehow'
+  | 'foodchooser'
+  | 'generic';
+
+export interface ProjectItem {
+  id: string;
+  indexLabel: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  tier: ProjectTier;
+  category: ProjectCategory;
+  formatLabel: string;
+  status: 'Live' | 'Active Channel' | 'Live Prototype';
+  liveUrl: string;
+  ctaLabel: string;
+  accessibleCta: string;
+  domainLabel: string;
+  highlights: string[];
+  tags: string[];
+  visual: ProjectVisualKey;
+}
+
+export const PROFILE = {
+  name: 'Shi Yun Foo',
+  monogram: 'SYF',
+  location: 'Singapore',
+  roleBadge: 'Life Sciences Digital & AI Consultant',
+  headline: 'Digital & AI Value Stream · Bridging Business & Technology',
+  heroLead:
+    'Turning complex systems, public datasets, and everyday curiosity into clear digital products.',
+  heroBio:
+    'With 12+ years across global biopharma manufacturing operations, enterprise systems, and digital transformation, I work by an Eliminate · Simplify · Automate philosophy. Alongside advisory engagements, I build and ship live data apps, geospatial tools, and educational media to put pragmatic AI and analytics into practice.',
+  linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
+  youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
+  email: 'shiyun.fsy@gmail.com',
+  organizations: ['AbbVie', 'GSK Vaccines', 'Sanofi', 'NNIT', 'Shire'],
+  stats: [
+    { value: '12+ Years', label: 'Biopharma & Industry 4.0 Delivery' },
+    { value: '3 Pillars', label: 'Eliminate · Simplify · Automate' },
+    { value: 'End-to-End', label: 'Strategy, Analytics & AI Execution' },
+  ],
+} as const;
+
+export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'sg-dataviz',
+    indexLabel: '01',
+    title: 'SG DataViz',
+    subtitle: 'Interactive Open-Data Intelligence for Singapore',
+    summary:
+      'Transforms fragmented Singapore public datasets into cohesive, decision-ready interactive dashboards spanning housing, economy, demographics, education, transport, environment, and the Singapore Story.',
+    tier: 'flagship',
+    category: 'Data & Analytics',
+    formatLabel: 'Web Application',
+    status: 'Live',
+    liveUrl: 'https://sgdataviz.cloud.run',
+    ctaLabel: 'Launch Live App',
+    accessibleCta: 'Launch SG DataViz live web application',
+    domainLabel: 'sgdataviz.cloud.run',
+    highlights: [
+      'Multi-decade trend exploration across 7 national themes including HDB resale & COE dynamics',
+      'Editorial chart hierarchy engineered for immediate executive clarity without spreadsheet friction',
+      'Aligned with official public releases published on data.gov.sg',
+    ],
+    tags: ['Open Data', 'Executive Dashboards', 'Data Storytelling'],
+    visual: 'dataviz',
+  },
+  {
+    id: 'sg-nearby',
+    indexLabel: '02',
+    title: 'SG Nearby',
+    subtitle: 'Singapore Neighborhood Walkability & Amenity Explorer',
+    summary:
+      'Helps homebuyers, renters, and residents evaluate any Singapore postal code or custom dropped map pin—instantly mapping walking radii, transit access, daily amenities, and MOE primary school priority zones.',
+    tier: 'flagship',
+    category: 'Geospatial',
+    formatLabel: 'Web Application',
+    status: 'Live',
+    liveUrl: 'https://sgnearby.cloud.run',
+    ctaLabel: 'Launch Live App',
+    accessibleCta: 'Launch SG Nearby live web application',
+    domainLabel: 'sgnearby.cloud.run',
+    highlights: [
+      '5, 10, and 15-minute pedestrian radius toggles with interactive click-anywhere reverse geocoding',
+      'Dedicated 1km & 2km MOE Primary School priority rings built for Phase 2C home evaluation',
+      'Algorithmic Walkability & Convenience Score (0–100) across MRT/LRT, hawkers, parks & healthcare',
+    ],
+    tags: ['Geospatial Product', 'Urban Analytics', 'Decision Support'],
+    visual: 'nearby',
+  },
+  {
+    id: 'tell-me-how',
+    indexLabel: '03',
+    title: 'Tell Me How',
+    subtitle: 'Daily 30-Second Everyday Science & Curiosity Explainers',
+    summary:
+      'A short-form educational YouTube channel distilling counterintuitive physics, biology, and everyday phenomena into punchy 30-second visual stories—combining structured clarity with repeatable AI-assisted media workflows.',
+    tier: 'flagship',
+    category: 'Media & Education',
+    formatLabel: 'YouTube Channel',
+    status: 'Active Channel',
+    liveUrl: 'https://www.youtube.com/@TellMeHowLeh',
+    ctaLabel: 'Watch Channel',
+    accessibleCta: 'Watch Tell Me How on YouTube',
+    domainLabel: 'youtube.com/@TellMeHowLeh',
+    highlights: [
+      '155+ published explainer Shorts with 11,000+ views since launch',
+      'Designed to make complex mechanisms immediately intuitive in under 30 seconds',
+      'Built on disciplined, automated storytelling and publishing workflows',
+    ],
+    tags: ['Science Communication', 'Short-Form Media', 'Content Automation'],
+    visual: 'tellmehow',
+  },
+  {
+    id: 'sg-food-chooser',
+    indexLabel: 'E1',
+    title: 'Today Jiak Simi???',
+    subtitle: 'Instant Singapore Meal-Decision Utility',
+    summary:
+      'A fast, playful everyday utility built to eliminate lunch and dinner decision fatigue—pairing local Singapore food culture with lightweight algorithmic recommendations.',
+    tier: 'experiment',
+    category: 'Consumer Utility',
+    formatLabel: 'Rapid Prototype',
+    status: 'Live Prototype',
+    liveUrl: 'https://sgfoodchooser.vercel.app',
+    ctaLabel: 'Try Live App',
+    accessibleCta: 'Try Today Jiak Simi live web app',
+    domainLabel: 'sgfoodchooser.vercel.app',
+    highlights: [
+      'Zero-friction mobile-first interaction flow',
+      'Built to test rapid end-to-end prototyping and user delight',
+    ],
+    tags: ['Rapid Prototyping', 'Local Culture', 'Consumer UX'],
+    visual: 'foodchooser',
+  },
+];
+
+export const PHILOSOPHY_PILLARS = [
+  {
+    step: '01',
+    title: 'Eliminate',
+    description:
+      'Remove redundant manual touchpoints, paper-heavy bottlenecks, and low-value reporting before writing a single line of code.',
+  },
+  {
+    step: '02',
+    title: 'Simplify',
+    description:
+      'Redesign workflows and information hierarchy around real end users so complex operations and datasets become effortless to navigate.',
+  },
+  {
+    step: '03',
+    title: 'Automate',
+    description:
+      'Deploy pragmatic integrations, analytics pipelines, and AI-assisted workflows that scale reliably and deliver measurable business value.',
+  },
+] as const;
+
+export const CAPABILITIES = [
+  {
+    title: 'Digital & AI Product Delivery',
+    detail:
+      'End-to-end product strategy, AI-assisted software lifecycle management, and pragmatic workflow automation.',
+  },
+  {
+    title: 'Manufacturing Systems (MES & ERP)',
+    detail:
+      'Multi-site design, integration, and lifecycle leadership across POMSnet, Siemens Opcenter, Emerson Syncade, SAP, and DCS.',
+  },
+  {
+    title: 'Data Analytics & KPI Intelligence',
+    detail:
+      'Transforming operational and public datasets into clear executive dashboards, automated KPI reporting, and actionable insight.',
+  },
+  {
+    title: 'GxP Compliance & Validation (CSV)',
+    detail:
+      'Computerized Systems Validation, Electronic Batch Record (EBR) design, and regulatory inspection readiness for global biopharma.',
+  },
+] as const;
+
+export const CREDENTIALS = [
+  'B.S. Biological Sciences — Nanyang Technological University (NTU)',
+  'Generative AI with Large Language Models',
+  'Google Business Intelligence Specialization',
+  'IBM Data Science Specialization',
+  'Microsoft Certified: Azure Fundamentals',
+] as const;
