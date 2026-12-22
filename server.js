@@ -95,7 +95,8 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const filePath = await resolveFile(reqUrl.pathname);
+  const targetPathname = reqUrl.pathname === '/favicon.ico' ? '/favicon.svg' : reqUrl.pathname;
+  const filePath = await resolveFile(targetPathname);
   if (!filePath) {
     res.writeHead(404, { ...SECURITY_HEADERS, 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Not Found');
