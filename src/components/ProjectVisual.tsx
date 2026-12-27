@@ -6,6 +6,103 @@ interface ProjectVisualProps {
 }
 
 export function ProjectVisual({ visual, title }: ProjectVisualProps) {
+  if (visual === 'batchvision') {
+    return (
+      <div
+        className="relative aspect-[16/10] w-full overflow-clip rounded-xl border border-[#0F172A]/12 bg-[#F4F7FB] p-4 sm:p-5 flex flex-col justify-between"
+        aria-hidden="true"
+      >
+        {/* Top workbench header */}
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200/90 pb-2.5">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex h-5 w-5 items-center justify-center rounded-md bg-[#0F172A] text-[#14B8A6]">
+              <svg viewBox="0 0 16 16" className="w-3 h-3 fill-none stroke-current" strokeWidth="1.6">
+                <path d="M6 2h4M7 2v3.5L3.5 12.5A1 1 0 0 0 4.4 14h7.2a1 1 0 0 0 .9-1.5L9 5.5V2" />
+              </svg>
+            </span>
+            <span className="font-serif text-xs font-semibold tracking-tight text-[#0F172A]">
+              Batch Vision · 100,000 L Suite
+            </span>
+          </div>
+          <span className="rounded-full bg-[#0F172A] px-2 py-0.5 text-[10px] font-semibold text-teal-300">
+            Stage 3 CPV
+          </span>
+        </div>
+
+        {/* 3 clinical KPI micro-tiles */}
+        <div className="grid grid-cols-3 gap-2 my-2.5">
+          <div className="rounded-lg bg-white p-2 border border-slate-200/80">
+            <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">
+              Raman PAT RFT
+            </div>
+            <div className="font-mono text-xs font-bold text-[#0D9488] mt-0.5">100%</div>
+            <div className="text-[9px] text-slate-500">Ppk = 1.05</div>
+          </div>
+          <div className="rounded-lg bg-white p-2 border border-slate-200/80">
+            <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">
+              Golden Titer
+            </div>
+            <div className="font-mono text-xs font-bold text-[#0F172A] mt-0.5">29.4 g/L</div>
+            <div className="text-[9px] text-[#0D9488] font-medium">+36.7% vs Op</div>
+          </div>
+          <div className="rounded-lg bg-white p-2 border border-slate-200/80">
+            <div className="text-[9px] uppercase tracking-wider text-slate-500 font-semibold">
+              MSPC Alert
+            </div>
+            <div className="font-mono text-xs font-bold text-[#E11D48] mt-0.5">B092 · ±3σ</div>
+            <div className="text-[9px] text-slate-500">pH 74.4% RC</div>
+          </div>
+        </div>
+
+        {/* Signature Golden Batch ±2σ/±3σ Envelope & Fault Trajectory */}
+        <div className="rounded-lg bg-white/95 border border-slate-200/80 px-2.5 py-2">
+          <div className="flex items-center justify-between text-[9px] font-medium text-slate-500 mb-1">
+            <span>Golden Batch Envelope (±2σ / ±3σ)</span>
+            <span className="text-[#E11D48] font-semibold">Fault Window</span>
+          </div>
+          <svg viewBox="0 0 340 76" className="w-full h-auto block" fill="none">
+            {/* Pink fault window band */}
+            <rect x="190" y="4" width="96" height="66" rx="3" fill="#E11D48" fillOpacity="0.09" />
+            {/* LSL 20 g/L dashed line */}
+            <line x1="0" y1="54" x2="340" y2="54" stroke="#E11D48" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 3" />
+            {/* Outer ±3σ envelope band */}
+            <path
+              d="M4 66 C 60 62, 120 44, 185 26 C 240 12, 290 10, 336 8 L 336 32 C 290 34, 240 37, 185 48 C 120 60, 60 70, 4 72 Z"
+              fill="#64748B"
+              fillOpacity="0.13"
+            />
+            {/* Inner ±2σ teal golden corridor */}
+            <path
+              d="M4 67 C 60 64, 120 48, 185 31 C 240 17, 290 15, 336 13 L 336 27 C 290 29, 240 31, 185 43 C 120 56, 60 68, 4 70 Z"
+              fill="#0D9488"
+              fillOpacity="0.22"
+            />
+            {/* Golden μ dashed trajectory */}
+            <path
+              d="M4 68 C 60 66, 120 52, 185 37 C 240 24, 290 22, 336 20"
+              stroke="#0F766E"
+              strokeWidth="1.6"
+              strokeDasharray="4 3"
+              strokeLinecap="round"
+            />
+            {/* Active fault batch B092 diverging downward */}
+            <path
+              d="M4 68 C 60 66, 120 52, 185 38 C 212 36, 238 49, 272 56 C 300 61, 318 60, 336 62"
+              stroke="#E11D48"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            {/* Offline QC amber assay dots */}
+            <circle cx="96" cy="57" r="3" fill="#D97706" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="185" cy="38" r="3" fill="#D97706" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="268" cy="55" r="3.2" fill="#D97706" stroke="#FFFFFF" strokeWidth="1" />
+            <circle cx="332" cy="61" r="3.2" fill="#E11D48" stroke="#FFFFFF" strokeWidth="1.2" />
+          </svg>
+        </div>
+      </div>
+    );
+  }
+
   if (visual === 'dataviz') {
     return (
       <div

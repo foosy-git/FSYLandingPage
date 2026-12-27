@@ -6,19 +6,21 @@
  *
  * Fields:
  *  - tier: 'flagship' (featured full showcase) | 'experiment' (compact sandbox grid)
- *  - category: 'Data & Analytics' | 'Geospatial' | 'Media & Education' | 'Consumer Utility'
- *  - visual: 'dataviz' | 'nearby' | 'tellmehow' | 'foodchooser' | 'generic'
+ *  - category: 'Biopharma & Industry 4.0' | 'Data & Analytics' | 'Geospatial' | 'Media & Education' | 'Consumer Utility'
+ *  - visual: 'batchvision' | 'dataviz' | 'nearby' | 'tellmehow' | 'foodchooser' | 'generic'
  */
 
 export type ProjectTier = 'flagship' | 'experiment';
 
 export type ProjectCategory =
+  | 'Biopharma & Industry 4.0'
   | 'Data & Analytics'
   | 'Geospatial'
   | 'Media & Education'
   | 'Consumer Utility';
 
 export type ProjectVisualKey =
+  | 'batchvision'
   | 'dataviz'
   | 'nearby'
   | 'tellmehow'
@@ -53,7 +55,7 @@ export const PROFILE = {
   heroLead:
     'Turning complex systems, public datasets, and everyday curiosity into clear digital products.',
   heroBio:
-    'With 12+ years across global biopharma manufacturing operations, enterprise systems, and digital transformation, I work by an Eliminate · Simplify · Automate philosophy. Alongside advisory engagements, I build and ship live data apps, geospatial tools, and educational media to put pragmatic AI and analytics into practice.',
+    'With 12+ years across global biopharma manufacturing operations, enterprise systems, and digital transformation, I work by an Eliminate · Simplify · Automate philosophy. Alongside advisory engagements, I build and ship live bioprocess analytics workbenches, data apps, geospatial tools, and educational media to put pragmatic AI and analytics into practice.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
   email: 'shiyun.fsy@gmail.com',
@@ -67,8 +69,31 @@ export const PROFILE = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'sg-dataviz',
+    id: 'batch-vision',
     indexLabel: '01',
+    title: 'Batch Vision',
+    subtitle: 'Bioprocess CPV & Golden Batch Analytics Workbench',
+    summary:
+      'An MSAT and Quality analytics workbench for 100,000 L fed-batch bioprocessing—uniting an interactive P&ID digital twin, ±2σ/±3σ Golden Batch trajectory monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR capability reporting across 100 industrial fermentation lots.',
+    tier: 'flagship',
+    category: 'Biopharma & Industry 4.0',
+    formatLabel: 'Web Application',
+    status: 'Live',
+    liveUrl: 'https://batchvision.cloud.run',
+    ctaLabel: 'Launch Live App',
+    accessibleCta: 'Launch Batch Vision live web application',
+    domainLabel: 'batchvision.cloud.run',
+    highlights: [
+      'Interactive R-201 bioreactor digital twin with live playback, sensor inspection, and ±3σ excursion replay across 113,935 sensor records',
+      '4-component PCA Multivariate SPC (Hotelling’s T² & SPE) with automated root-cause sensor attribution and QA disposition guidance',
+      'Stage 3 CPV & APQR capability benchmarking (Cp/Cpk, Ppk, Nelson Run-Rules) comparing Recipe, Operator, and Raman PAT control regimes',
+    ],
+    tags: ['Bioprocess CPV', 'Digital Twin', 'Multivariate SPC'],
+    visual: 'batchvision',
+  },
+  {
+    id: 'sg-dataviz',
+    indexLabel: '02',
     title: 'SG DataViz',
     subtitle: 'Interactive Open-Data Intelligence for Singapore',
     summary:
@@ -91,7 +116,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'sg-nearby',
-    indexLabel: '02',
+    indexLabel: '03',
     title: 'SG Nearby',
     subtitle: 'Singapore Neighborhood Walkability & Amenity Explorer',
     summary:
@@ -114,7 +139,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'tell-me-how',
-    indexLabel: '03',
+    indexLabel: '04',
     title: 'Tell Me How',
     subtitle: 'Daily 30-Second Everyday Science & Curiosity Explainers',
     summary:
