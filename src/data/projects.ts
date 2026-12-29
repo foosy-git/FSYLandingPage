@@ -5,27 +5,38 @@
  * array below and redeploy.
  *
  * Fields:
- *  - tier: 'flagship' (featured full showcase) | 'experiment' (compact sandbox grid)
- *  - category: 'Biopharma & Industry 4.0' | 'Data & Analytics' | 'Geospatial' | 'Media & Education' | 'Consumer Utility'
- *  - visual: 'batchvision' | 'dataviz' | 'nearby' | 'tellmehow' | 'foodchooser' | 'generic'
+ *  - category: 'Biopharma & Industry 4.0' | 'Data & Analytics' | 'Geospatial' | 'Media & Education'
+ *  - visual: 'batchvision' | 'dataviz' | 'nearby' | 'tellmehow' | 'generic'
  */
-
-export type ProjectTier = 'flagship' | 'experiment';
 
 export type ProjectCategory =
   | 'Biopharma & Industry 4.0'
   | 'Data & Analytics'
   | 'Geospatial'
-  | 'Media & Education'
-  | 'Consumer Utility';
+  | 'Media & Education';
 
 export type ProjectVisualKey =
   | 'batchvision'
   | 'dataviz'
   | 'nearby'
   | 'tellmehow'
-  | 'foodchooser'
   | 'generic';
+
+export type CapabilityIconKey =
+  | 'operations'
+  | 'quality-validation'
+  | 'csv'
+  | 'systems'
+  | 'industry40';
+
+export type TimelineIconKey =
+  | 'industry40'
+  | 'systems'
+  | 'quality-validation'
+  | 'operations'
+  | 'file-check';
+
+export type PhilosophyIconKey = 'eliminate' | 'simplify' | 'automate';
 
 export interface ProjectItem {
   id: string;
@@ -33,10 +44,9 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   summary: string;
-  tier: ProjectTier;
   category: ProjectCategory;
   formatLabel: string;
-  status: 'Live' | 'Active Channel' | 'Live Prototype';
+  status: 'Live' | 'Active Channel';
   liveUrl: string;
   ctaLabel: string;
   accessibleCta: string;
@@ -47,13 +57,29 @@ export interface ProjectItem {
 }
 
 export interface CareerStage {
+  stageNumber: string;
   period: string;
   area: string;
   title: string;
-  organizations: string[];
+  roleSummary: string;
   current?: boolean;
+  icon: TimelineIconKey;
   summary: string;
   keyFocus: string[];
+  pillars: string[];
+}
+
+export interface CapabilityItem {
+  title: string;
+  detail: string;
+  icon: CapabilityIconKey;
+  featured?: boolean;
+}
+
+export interface GmpPillar {
+  label: string;
+  sublabel: string;
+  icon: CapabilityIconKey;
 }
 
 export const PROFILE = {
@@ -63,19 +89,167 @@ export const PROFILE = {
   roleBadge: 'Life Sciences Digital & AI Consultant',
   headline: 'Digital & AI Value Stream · Bridging Business & Technology · Industry 4.0',
   heroLead:
-    'Turning complex systems, public datasets, and everyday curiosity into clear digital products.',
+    'Bridging biopharma operations, quality validation, digital systems, and pragmatic AI.',
   heroBio:
-    'With 12+ years across biopharma manufacturing operations, quality validation (C&Q & CSV), enterprise manufacturing systems, and digital solution delivery, I work by an Eliminate · Simplify · Automate philosophy. Alongside advisory engagements, I build and ship live bioprocess analytics workbenches, data apps, geospatial tools, and educational media to put pragmatic AI and analytics into practice.',
+    'With 12+ years spanning pharmaceutical manufacturing operations, quality validation (C&Q document & protocol review), computerized systems validation (CSV), enterprise MES/SAP integration, and Industry 4.0 transformation, I work by an Eliminate · Simplify · Automate philosophy—turning complex regulated workflows and data into scalable, user-ready solutions.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
-  email: 'shiyun.fsy@gmail.com',
-  organizations: ['NNIT', 'AbbVie', 'GSK Vaccines', 'Sanofi', 'Shire'],
   stats: [
-    { value: '12+ Years', label: 'Biopharma & Industry 4.0 Delivery' },
-    { value: '3 Pillars', label: 'Eliminate · Simplify · Automate' },
-    { value: 'End-to-End', label: 'Strategy, Analytics & AI Execution' },
+    { value: '12+ Years', label: 'Regulated Biopharma & Industry 4.0' },
+    { value: '5 Domains', label: 'Ops · Quality C&Q · CSV · MES · AI' },
+    { value: 'End-to-End', label: 'Strategy, Validation & Product Delivery' },
   ],
 } as const;
+
+export const CROSS_FUNCTIONAL_PILLARS: GmpPillar[] = [
+  {
+    label: 'Operations',
+    sublabel: 'Biotech & API Floor',
+    icon: 'operations',
+  },
+  {
+    label: 'Quality C&Q',
+    sublabel: 'FAT/SAT/IQ/OQ Review',
+    icon: 'quality-validation',
+  },
+  {
+    label: 'Validation (CSV)',
+    sublabel: 'EBR & Audit Readiness',
+    icon: 'csv',
+  },
+  {
+    label: 'Digital Systems',
+    sublabel: 'MES · SAP · DCS',
+    icon: 'systems',
+  },
+  {
+    label: 'Industry 4.0 & AI',
+    sublabel: 'KPIs & AI Workflows',
+    icon: 'industry40',
+  },
+];
+
+export const EXPERIENCE_TIMELINE: CareerStage[] = [
+  {
+    stageNumber: '04',
+    period: '2023 – Present',
+    area: 'Digital, AI & Advisory',
+    title: 'Digital & AI Value Stream Consulting',
+    roleSummary: 'Independent Consultant · Consulting Manager (Manufacturing Systems & Digital Solutions)',
+    current: true,
+    icon: 'industry40',
+    summary:
+      'Partnering with local and global Life Sciences organizations across US and Singapore sites to lead digital transformation, modernize manufacturing systems, and deploy pragmatic AI and KPI reporting solutions.',
+    keyFocus: [
+      'Drove cross-functional digitization and automated KPI reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM',
+      'Led multi-product, multi-facility MES deployments (POMSnet, Siemens Opcenter), Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship',
+    ],
+    pillars: ['Digital & AI Strategy', 'KPI Automation', 'MES & CSV Advisory'],
+  },
+  {
+    stageNumber: '03',
+    period: '2019 – 2023',
+    area: 'Enterprise Digital Systems',
+    title: 'Global & Site MES Architecture & Integration',
+    roleSummary: 'Integrated Manufacturing Solutions Coordinator · Global MES Consultant (US/EU) · Interim MES Lead',
+    icon: 'systems',
+    summary:
+      'Directed site and global MES execution across greenfield vaccine and commercial API/Biologics plants—bridging enterprise IT, automation, and shop-floor adoption.',
+    keyFocus: [
+      'Oversaw 24×7 L1/L2 support and SAP–MES–DeltaV integration across two plants, plus US/EU POMSnet rollout and cut-over readiness',
+      'Qualified Siemens Opcenter Recipe Designer for biotech template harmonization and built automated monitoring, verification & reporting tools',
+    ],
+    pillars: ['POMSnet & Opcenter', 'MES–SAP–DeltaV', 'Global Rollouts'],
+  },
+  {
+    stageNumber: '02',
+    period: '2016 – 2019',
+    area: 'Quality Validation (C&Q)',
+    title: 'Quality Validation & C&Q Protocol Oversight',
+    roleSummary: 'Quality Validation Engineer — Greenfield Biotech & Brownfield API Plants',
+    icon: 'quality-validation',
+    summary:
+      'Provided Quality Validation oversight across greenfield Biotech and brownfield API capital projects—reviewing commissioning and qualification deliverables to ensure cGMP and regulatory compliance.',
+    keyFocus: [
+      'Reviewed C&Q documents and protocols for clean utilities, process equipment, and support equipment (autoclaves, glasswashers, freezers, benchtop systems)',
+      'Led site Validation Review Board meetings, managed exception reporting & change control, and served as SME during internal and external regulatory audits',
+    ],
+    pillars: ['C&Q Document Review', 'Validation Review Board', 'Audit SME'],
+  },
+  {
+    stageNumber: '01',
+    period: '2014 – 2016',
+    area: 'Operations & Validation Foundation',
+    title: 'Biopharma Manufacturing & C&Q Execution',
+    roleSummary: 'Manufacturing Engineer · Quality Validation Associate',
+    icon: 'operations',
+    summary:
+      'Built hands-on regulated GMP credibility reviewing FAT/SAT/IQ/OQ validation protocols before transitioning into downstream biomanufacturing engineering and MES/DCS operations.',
+    keyFocus: [
+      'Reviewed C&Q protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation documentation workflows',
+      'Supported purification C&Q & PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, executed MES recipe C&Q protocols interfaced with PCS7 DCS & ERP, and drove EBR exception & CAPA closure',
+    ],
+    pillars: ['FAT/SAT/IQ/OQ', 'Downstream Operations', 'PPQ & CAPA'],
+  },
+];
+
+export const PHILOSOPHY_PILLARS = [
+  {
+    step: '01',
+    title: 'Eliminate',
+    icon: 'eliminate' as PhilosophyIconKey,
+    description:
+      'Remove redundant manual touchpoints, paper-heavy bottlenecks, and low-value reporting before introducing new software.',
+  },
+  {
+    step: '02',
+    title: 'Simplify',
+    icon: 'simplify' as PhilosophyIconKey,
+    description:
+      'Redesign cross-functional workflows and information hierarchy around real operators and stakeholders so complex systems feel intuitive.',
+  },
+  {
+    step: '03',
+    title: 'Automate',
+    icon: 'automate' as PhilosophyIconKey,
+    description:
+      'Deploy pragmatic integrations, validated data pipelines, and AI-assisted workflows that scale reliably and deliver measurable business value.',
+  },
+] as const;
+
+export const CAPABILITIES: CapabilityItem[] = [
+  {
+    title: 'GMP Manufacturing Operations',
+    icon: 'operations',
+    detail:
+      'Downstream chromatography, final bulk fill, purification C&Q, PPQ execution, batch review, EBR exception closure, deviation investigations, and CAPA implementation.',
+  },
+  {
+    title: 'Quality Validation & C&Q Oversight',
+    icon: 'quality-validation',
+    detail:
+      'QA oversight and review of Commissioning & Qualification documents and protocols (FAT/SAT/IQ/OQ) across clean utilities and process equipment, Validation Review Boards, change control, and regulatory audit SME support.',
+  },
+  {
+    title: 'Computerized Systems Validation (CSV) & EBR',
+    icon: 'csv',
+    detail:
+      'Risk-aligned CSV strategy, Full EBR recipe design, testing, and qualification (MES–SAP–DeltaV / OISPI), and inspection readiness across global biopharma facilities.',
+  },
+  {
+    title: 'Enterprise Digital Systems (MES, SAP & DCS)',
+    icon: 'systems',
+    detail:
+      'Multi-site design, deployment, and integration across POMSnet, Siemens Opcenter, Emerson Syncade, SAP (MM/WM/QM/PP), and end-user DCS operations (Emerson DeltaV, Siemens PCS7).',
+  },
+  {
+    title: 'Industry 4.0, Data Intelligence & Pragmatic AI',
+    icon: 'industry40',
+    featured: true,
+    detail:
+      'End-to-end digital & AI product delivery, cross-functional process digitization, automated KPI reporting pipelines, custom AI-assisted software lifecycle management, and engineering team mentorship.',
+  },
+];
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -85,7 +259,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Bioprocess CPV & Golden Batch Analytics Workbench',
     summary:
       'An MSAT and Quality analytics workbench for 100,000 L fed-batch bioprocessing—uniting an interactive P&ID digital twin, ±2σ/±3σ Golden Batch trajectory monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR capability reporting across 100 industrial fermentation lots.',
-    tier: 'flagship',
     category: 'Biopharma & Industry 4.0',
     formatLabel: 'Web Application',
     status: 'Live',
@@ -108,7 +281,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Interactive Open-Data Intelligence for Singapore',
     summary:
       'Transforms fragmented Singapore public datasets into cohesive, decision-ready interactive dashboards spanning housing, economy, demographics, education, transport, environment, and the Singapore Story.',
-    tier: 'flagship',
     category: 'Data & Analytics',
     formatLabel: 'Web Application',
     status: 'Live',
@@ -131,7 +303,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Singapore Neighborhood Walkability & Amenity Explorer',
     summary:
       'Helps homebuyers, renters, and residents evaluate any Singapore postal code or custom dropped map pin—instantly mapping walking radii, transit access, daily amenities, and MOE primary school priority zones.',
-    tier: 'flagship',
     category: 'Geospatial',
     formatLabel: 'Web Application',
     status: 'Live',
@@ -154,7 +325,6 @@ export const PROJECTS: ProjectItem[] = [
     subtitle: 'Daily 30-Second Everyday Science & Curiosity Explainers',
     summary:
       'A short-form educational YouTube channel distilling counterintuitive physics, biology, and everyday phenomena into punchy 30-second visual stories—combining structured clarity with repeatable AI-assisted media workflows.',
-    tier: 'flagship',
     category: 'Media & Education',
     formatLabel: 'YouTube Channel',
     status: 'Active Channel',
@@ -170,119 +340,4 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['Science Communication', 'Short-Form Media', 'Content Automation'],
     visual: 'tellmehow',
   },
-  {
-    id: 'sg-food-chooser',
-    indexLabel: 'E1',
-    title: 'Today Jiak Simi???',
-    subtitle: 'Instant Singapore Meal-Decision Utility',
-    summary:
-      'A fast, playful everyday utility built to eliminate lunch and dinner decision fatigue—pairing local Singapore food culture with lightweight algorithmic recommendations.',
-    tier: 'experiment',
-    category: 'Consumer Utility',
-    formatLabel: 'Rapid Prototype',
-    status: 'Live Prototype',
-    liveUrl: 'https://sgfoodchooser.vercel.app',
-    ctaLabel: 'Try Live App',
-    accessibleCta: 'Try Today Jiak Simi live web app',
-    domainLabel: 'sgfoodchooser.vercel.app',
-    highlights: [
-      'Zero-friction mobile-first interaction flow',
-      'Built to test rapid end-to-end prototyping and user delight',
-    ],
-    tags: ['Rapid Prototyping', 'Local Culture', 'Consumer UX'],
-    visual: 'foodchooser',
-  },
 ];
-
-export const PHILOSOPHY_PILLARS = [
-  {
-    step: '01',
-    title: 'Eliminate',
-    description:
-      'Remove redundant manual touchpoints, paper-heavy bottlenecks, and low-value reporting before writing a single line of code.',
-  },
-  {
-    step: '02',
-    title: 'Simplify',
-    description:
-      'Redesign workflows and information hierarchy around real end users so complex operations and datasets become effortless to navigate.',
-  },
-  {
-    step: '03',
-    title: 'Automate',
-    description:
-      'Deploy pragmatic integrations, analytics pipelines, and AI-assisted workflows that scale reliably and deliver measurable business value.',
-  },
-] as const;
-
-export const CAPABILITIES = [
-  {
-    title: 'Digital & AI Product Management',
-    detail:
-      'End-to-end strategy, AI-assisted software lifecycle delivery, workflow automation, and cross-functional stakeholder alignment.',
-  },
-  {
-    title: 'Manufacturing Systems (MES, SAP & DCS)',
-    detail:
-      'Design, deployment, and integration across POMSnet, Siemens Opcenter, Emerson Syncade, SAP (MM/WM/QM/PP), and end-user DCS operations (DeltaV, PCS7).',
-  },
-  {
-    title: 'Data Analytics & KPI Reporting',
-    detail:
-      'Architecting automated data pipelines, executive dashboards, and digitized KPI reporting across manufacturing and business functions.',
-  },
-  {
-    title: 'Quality Validation, C&Q & CSV',
-    detail:
-      'QA oversight and review of Commissioning & Qualification (C&Q) documents and protocols (FAT/SAT/IQ/OQ), Computerized Systems Validation (CSV), EBR qualification, and regulatory audit readiness.',
-  },
-] as const;
-
-export const EXPERIENCE_TIMELINE: CareerStage[] = [
-  {
-    period: '2023 – Present',
-    area: 'Digital, AI & Advisory',
-    title: 'Digital & AI Transformation Consulting',
-    organizations: ['Independent Consultant (2026–Present)', 'NNIT (2023–2026)'],
-    current: true,
-    summary:
-      'Leading multi-site Life Sciences digital transformation, AI & data solutions, and consulting teams across AbbVie (California & Singapore) and GSK Vaccines Singapore.',
-    keyFocus: [
-      'Digital & AI product strategy, automated KPI reporting, and workflow digitization across MFG, QA, QC, MSAT & SCM',
-      'Multi-product MES deployments (POMSnet, Siemens Opcenter), Full EBR (MES–SAP–DeltaV / OISPI) integration, and CSV strategy',
-    ],
-  },
-  {
-    period: '2019 – 2023',
-    area: 'Enterprise MES & Integration',
-    title: 'Global & Site MES Architecture',
-    organizations: ['Sanofi (2022–2023)', 'AbbVie (2019–2022)'],
-    summary:
-      'Directed site and global MES rollouts across Sanofi EVF Singapore and AbbVie (Singapore, US & EU), harmonizing biotech template recipes and enterprise system integration.',
-    keyFocus: [
-      '24×7 L1/L2 MES & SAP–MES–DeltaV support across API & Biologics plants plus US/EU POMSnet deployment',
-      'Qualified Siemens Opcenter Recipe Designer and built automated monitoring, verification & reporting tools',
-    ],
-  },
-  {
-    period: '2014 – 2019',
-    area: 'Quality Validation & Operations',
-    title: 'C&Q Validation & Biopharma Operations',
-    organizations: ['AbbVie (2016–2019)', 'Shire (2014–2016)'],
-    summary:
-      'Built a regulated-operations foundation reviewing Commissioning & Qualification (C&Q) protocols alongside downstream biomanufacturing engineering and validation audit readiness.',
-    keyFocus: [
-      'QA oversight and review of C&Q documents & protocols (FAT/SAT/IQ/OQ) for greenfield Biotech and brownfield API plants',
-      'Downstream purification, chromatography & bulk fill operations, Validation Review Boards, change control, PPQ & CAPA closure',
-    ],
-  },
-];
-
-export const CREDENTIALS = [
-  'B.S. Biological Sciences — Nanyang Technological University (NTU)',
-  'Generative AI with Large Language Models',
-  'Google Business Intelligence Specialization',
-  'IBM Data Science Specialization',
-  'Data Analyst in SQL Certification',
-  'Microsoft Certified: Azure Fundamentals',
-] as const;

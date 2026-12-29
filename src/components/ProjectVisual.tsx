@@ -290,27 +290,6 @@ export function ProjectVisual({ visual, title }: ProjectVisualProps) {
     );
   }
 
-  if (visual === 'foodchooser') {
-    return (
-      <div
-        className="relative aspect-[16/7] w-full overflow-clip rounded-lg border border-metal-hairline bg-metal-canvas px-4 py-3 flex items-center justify-between gap-3"
-        aria-hidden="true"
-      >
-        <div>
-          <div className="font-mono text-[10px] uppercase tracking-widest text-metal-steel font-semibold">
-            Singapore Meal Picker
-          </div>
-          <div className="font-display text-base font-bold text-water-abyss mt-0.5">
-            Chicken Rice · Laksa · Bak Chor Mee
-          </div>
-        </div>
-        <span className="shrink-0 rounded-full bg-water-abyss text-metal-canvas px-3 py-1 text-[11px] font-semibold">
-          Decide Now
-        </span>
-      </div>
-    );
-  }
-
   return (
     <div
       className="relative aspect-[16/10] w-full overflow-clip rounded-xl border border-metal-hairline bg-metal-mist p-5 flex items-end"
