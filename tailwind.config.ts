@@ -5,30 +5,33 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['"Fraunces"', 'Georgia', 'serif'],
+        display: ['"Manrope"', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        paper: '#FBF9F5',
-        forest: {
-          DEFAULT: '#243324',
-          light: '#3A523A',
-          muted: '#4A5E4A',
-          dark: '#172217',
+        metal: {
+          canvas: '#F7F9FC',
+          surface: '#FFFFFF',
+          mist: '#EEF2F7',
+          hairline: '#D8E1EC',
+          silver: '#94A3B8',
+          steel: '#51647A',
         },
-        sand: {
-          DEFAULT: '#E8DCC4',
-          light: '#F4EFE6',
-          dark: '#D5C4A1',
-        },
-        terracotta: {
-          DEFAULT: '#A94F2A',
-          soft: '#F7ECE6',
+        water: {
+          abyss: '#0B192C',
+          deep: '#132A47',
+          ocean: '#0E5A8A',
+          current: '#0284C7',
+          glacier: '#E6F1FA',
+          foam: '#F0F7FC',
         },
       },
       boxShadow: {
-        editorial: '0 1px 2px rgba(36, 51, 36, 0.04), 0 8px 24px -12px rgba(36, 51, 36, 0.09)',
-        'editorial-hover': '0 4px 10px rgba(36, 51, 36, 0.06), 0 18px 36px -14px rgba(36, 51, 36, 0.14)',
+        metal:
+          '0 1px 2px rgba(11, 25, 44, 0.04), 0 8px 24px -12px rgba(11, 25, 44, 0.08)',
+        'metal-hover':
+          '0 4px 12px rgba(11, 25, 44, 0.06), 0 20px 38px -16px rgba(14, 90, 138, 0.16)',
       },
     },
   },

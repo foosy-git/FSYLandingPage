@@ -1,15 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#243324" />
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#E8DCC4" stroke-opacity="0.35" stroke-width="1.5" />
+  <defs>
+    <linearGradient id="wmBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B192C" />
+      <stop offset="100%" stop-color="#133357" />
+    </linearGradient>
+    <linearGradient id="wmRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#wmBg)" />
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="url(#wmRing)" stroke-width="1.5" />
   <text
     x="32"
-    y="40"
+    y="39"
     text-anchor="middle"
-    font-family="Georgia, serif"
-    font-size="22"
-    font-weight="600"
-    letter-spacing="1"
-    fill="#FBF9F5"
+    font-family="system-ui, -apple-system, sans-serif"
+    font-size="20"
+    font-weight="700"
+    letter-spacing="1.2"
+    fill="#F7F9FC"
   >
     SYF
   </text>
