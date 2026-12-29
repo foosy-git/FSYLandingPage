@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
   ArrowUpRight,
-  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Linkedin,
   MapPin,
@@ -17,9 +18,9 @@ import {
 import { ProjectVisual } from './components/ProjectVisual';
 import {
   CategoryIcon,
-  CrossFunctionalDiagram,
-  DomainIcon,
-  PhilosophyIcon,
+  HeroIsometricVisual,
+  PhilosophyVisual,
+  StageVisual,
   StatIcon,
 } from './components/DomainVisuals';
 
@@ -32,6 +33,7 @@ export function App() {
   }, []);
 
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
+  const [expandedStages, setExpandedStages] = useState<Record<string, boolean>>({});
 
   const visibleProjects = useMemo(
     () =>
@@ -41,6 +43,10 @@ export function App() {
     [activeFilter],
   );
 
+  const toggleStage = (id: string) => {
+    setExpandedStages((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <div className="min-h-dvh flex flex-col bg-metal-canvas text-water-abyss">
       <a href="#main-content" className="skip-link visually-hidden">
@@ -48,7 +54,7 @@ export function App() {
       </a>
 
       {/* Sticky Platinum & Abyssal Header */}
-      <header className="sticky top-0 z-40 border-b border-metal-hairline/90 bg-metal-surface/85 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-metal-hairline/90 bg-metal-surface/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <a
             href="#top"
@@ -68,26 +74,17 @@ export function App() {
           <nav aria-label="Primary" className="hidden md:block">
             <ul className="flex items-center gap-7 text-sm font-medium text-metal-steel">
               <li>
-                <a
-                  href="#experience"
-                  className="py-2 transition-colors hover:text-water-abyss"
-                >
+                <a href="#experience" className="py-2 transition-colors hover:text-water-abyss">
                   Experience
                 </a>
               </li>
               <li>
-                <a
-                  href="#approach"
-                  className="py-2 transition-colors hover:text-water-abyss"
-                >
+                <a href="#approach" className="py-2 transition-colors hover:text-water-abyss">
                   Approach
                 </a>
               </li>
               <li>
-                <a
-                  href="#projects"
-                  className="py-2 transition-colors hover:text-water-abyss"
-                >
+                <a href="#projects" className="py-2 transition-colors hover:text-water-abyss">
                   Personal Projects
                 </a>
               </li>
@@ -108,12 +105,12 @@ export function App() {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero Section: Positioning + Cross-Functional GMP Architecture Diagram */}
+        {/* 1. Visual-First Hero */}
         <section className="relative border-b border-metal-hairline water-metal-hero">
-          <div className="mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-18 sm:pb-16 lg:pt-20 lg:pb-18">
+          <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16 lg:py-18">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
-                <div className="animate-editorial-in inline-flex flex-wrap items-center gap-2.5 rounded-full border border-metal-hairline bg-metal-surface/95 px-3.5 py-1.5 text-xs font-medium text-metal-steel shadow-sm">
+              <div className="lg:col-span-6">
+                <div className="animate-editorial-in inline-flex flex-wrap items-center gap-2 rounded-full border border-metal-hairline bg-metal-surface/95 px-3.5 py-1.5 text-xs font-medium text-metal-steel shadow-sm">
                   <span className="inline-flex items-center gap-1.5 text-water-abyss font-semibold">
                     <MapPin className="h-3.5 w-3.5 text-water-ocean" aria-hidden="true" />
                     {PROFILE.location}
@@ -127,21 +124,21 @@ export function App() {
                 <h1
                   id="main-content"
                   tabIndex={-1}
-                  className="animate-editorial-delay-1 mt-6 font-display text-4xl font-extrabold tracking-[-0.03em] text-water-abyss sm:text-5xl lg:text-[3.15rem] lg:leading-[1.09] text-balance"
+                  className="animate-editorial-delay-1 mt-5 font-display text-4xl font-extrabold tracking-[-0.03em] text-water-abyss sm:text-5xl lg:leading-[1.08] text-balance"
                 >
                   {PROFILE.heroLead}
                 </h1>
 
-                <p className="animate-editorial-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-metal-steel sm:text-lg sm:leading-relaxed">
+                <p className="animate-editorial-delay-2 mt-4 max-w-xl text-base leading-relaxed text-metal-steel sm:text-lg">
                   {PROFILE.heroBio}
                 </p>
 
-                <div className="animate-editorial-delay-2 mt-7 flex flex-wrap items-center gap-3.5">
+                <div className="animate-editorial-delay-2 mt-6 flex flex-wrap items-center gap-3">
                   <a
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-6 py-3 text-sm font-semibold text-metal-canvas shadow-metal transition-colors hover:bg-water-ocean min-h-[44px]"
+                    className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-5 py-3 text-sm font-semibold text-metal-canvas shadow-metal transition-colors hover:bg-water-ocean min-h-[44px]"
                   >
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
                     <span>Connect on LinkedIn</span>
@@ -153,189 +150,169 @@ export function App() {
                     className="inline-flex items-center gap-2 rounded-full border border-metal-hairline bg-metal-surface px-5 py-3 text-sm font-semibold text-water-abyss transition-colors hover:border-water-ocean/45 hover:bg-water-foam min-h-[44px]"
                   >
                     <Compass className="h-4 w-4 text-water-ocean" aria-hidden="true" />
-                    <span>Explore Personal Projects</span>
+                    <span>Personal Projects</span>
                   </a>
                 </div>
-              </div>
 
-              {/* Above-the-fold Cross-Functional Regulated GMP Architecture Visual */}
-              <div className="lg:col-span-5 animate-editorial-delay-2">
-                <CrossFunctionalDiagram />
-              </div>
-            </div>
-
-            {/* Compact 3-Metric Credibility Strip */}
-            <div className="mt-10 grid gap-4 border-t border-metal-hairline pt-7 sm:grid-cols-3">
-              {PROFILE.stats.map((stat, idx) => (
-                <div
-                  key={stat.label}
-                  className="flex items-start gap-3.5 rounded-xl border border-metal-hairline/80 bg-metal-surface/80 px-4 py-3.5"
-                >
-                  <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-water-abyss text-sky-300">
-                    <StatIcon index={idx} className="h-4 w-4" />
-                  </span>
-                  <div>
-                    <div className="font-display text-lg font-bold tracking-tight text-water-abyss sm:text-xl">
-                      {stat.value}
+                {/* Compact 3-Metric Strip */}
+                <div className="mt-8 grid grid-cols-3 gap-3 border-t border-metal-hairline pt-6">
+                  {PROFILE.stats.map((stat, idx) => (
+                    <div key={stat.label} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 hidden sm:inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-water-foam text-water-ocean border border-water-ocean/15">
+                        <StatIcon index={idx} className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <div className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-water-abyss">
+                          {stat.value}
+                        </div>
+                        <div className="text-xs text-metal-steel">{stat.label}</div>
+                      </div>
                     </div>
-                    <div className="mt-0.5 text-xs sm:text-sm text-metal-steel">{stat.label}</div>
-                  </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              {/* 3D Isometric Water & Metal Hero Artwork */}
+              <div className="lg:col-span-6 animate-editorial-delay-2">
+                <HeroIsometricVisual />
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Unified Visual Experience Timeline (Single Source of Truth — Zero Duplication) */}
-        <section id="experience" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
+        {/* 2. Compact 4-Card Visual Experience Roadmap with Expandable Details */}
+        <section id="experience" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
-                Career Arc · 2014 – Present
+                Career Progression · 2014 – Present
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss sm:text-4xl">
-                Experience &amp; Domain Progression
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-water-abyss">
+                Visual Experience Roadmap
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-metal-steel sm:text-base">
-                Grouped into four cross-functional areas—from C&amp;Q protocol review and
-                biomanufacturing floor operations to global MES architecture and Digital &amp; AI
-                consulting leadership.
-              </p>
             </div>
 
             <a
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-water-ocean underline decoration-water-ocean/35 underline-offset-4 transition-colors hover:text-water-abyss hover:decoration-water-abyss min-h-[40px] shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-water-ocean underline decoration-water-ocean/35 underline-offset-4 transition-colors hover:text-water-abyss hover:decoration-water-abyss min-h-[40px]"
             >
               <span>Full role history on LinkedIn</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          {/* Clean Single Vertical Milestone Rail */}
-          <ol className="relative mt-10 space-y-5 border-l-2 border-metal-hairline pl-7 sm:pl-9">
-            {EXPERIENCE_TIMELINE.map((stage) => (
-              <li key={stage.stageNumber} className="relative">
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[41px] sm:-left-[49px] top-5 inline-flex h-8 w-8 items-center justify-center rounded-full ring-4 ring-metal-canvas ${
+          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {EXPERIENCE_TIMELINE.map((stage) => {
+              const isOpen = Boolean(expandedStages[stage.id]);
+              const detailId = `${stage.id}-details`;
+              return (
+                <li
+                  key={stage.id}
+                  className={`card-lift flex flex-col justify-between overflow-clip rounded-2xl border bg-metal-surface shadow-metal ${
                     stage.current
-                      ? 'bg-water-abyss text-sky-300 shadow-[0_0_0_3px_rgba(2,132,199,0.2)]'
-                      : 'bg-metal-surface text-water-ocean border border-water-ocean/35'
+                      ? 'border-water-ocean/35 hover:shadow-metal-hover'
+                      : 'border-metal-hairline hover:border-water-ocean/35 hover:shadow-metal-hover'
                   }`}
                 >
-                  <DomainIcon icon={stage.icon} className="h-4 w-4" />
-                </span>
+                  <div>
+                    <StageVisual visualKey={stage.visualKey} current={stage.current} />
 
-                <article className="card-lift rounded-2xl border border-metal-hairline bg-metal-surface p-5 sm:p-6 shadow-metal hover:border-water-ocean/35 hover:shadow-metal-hover">
-                  <div className="flex flex-wrap items-center justify-between gap-2.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-metal-silver">
-                        {stage.stageNumber}
-                      </span>
-                      <span className="rounded-full bg-metal-mist px-2.5 py-0.5 text-xs font-semibold text-water-abyss border border-metal-hairline">
-                        {stage.area}
-                      </span>
-                      {stage.current && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-0.5 text-[11px] font-semibold text-water-ocean border border-water-ocean/20">
-                          <span
-                            className="h-1.5 w-1.5 rounded-full bg-water-current"
-                            aria-hidden="true"
-                          />
-                          Current
-                        </span>
+                    <div className="p-4">
+                      <div className="font-mono text-xs font-semibold text-water-ocean">
+                        {stage.stageNumber} · {stage.period}
+                      </div>
+                      <h3 className="mt-1 font-display text-base font-bold tracking-tight text-water-abyss">
+                        {stage.title}
+                      </h3>
+                      <p className="mt-0.5 text-xs text-metal-steel">{stage.roleShort}</p>
+
+                      <ul className="balanced-pills mt-3 gap-1.5" role="list">
+                        {stage.chips.map((chip) => (
+                          <li
+                            key={chip}
+                            className="rounded-md bg-metal-mist px-2 py-0.5 text-xs font-medium text-water-abyss border border-metal-hairline/70"
+                          >
+                            {chip}
+                          </li>
+                        ))}
+                      </ul>
+
+                      {isOpen && (
+                        <ul
+                          id={detailId}
+                          className="mt-3.5 space-y-2 border-t border-metal-hairline pt-3 text-xs leading-relaxed text-metal-steel"
+                          role="list"
+                        >
+                          {stage.details.map((line) => (
+                            <li key={line} className="flex items-start gap-1.5">
+                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-water-ocean" aria-hidden="true" />
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
-                    <span className="font-mono text-xs font-semibold text-water-ocean">
-                      {stage.period}
-                    </span>
                   </div>
 
-                  <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-water-abyss">
-                    {stage.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-water-ocean sm:text-sm">
-                    {stage.roleSummary}
-                  </p>
-
-                  <ul
-                    className="mt-3.5 space-y-2 border-t border-metal-hairline/80 pt-3.5"
-                    role="list"
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={detailId}
+                    onClick={() => toggleStage(stage.id)}
+                    className="flex w-full items-center justify-between border-t border-metal-hairline bg-metal-canvas px-4 py-2.5 text-xs font-semibold text-water-ocean transition-colors hover:bg-metal-mist hover:text-water-abyss min-h-[40px]"
                   >
-                    {stage.keyFocus.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-2.5 text-sm text-water-abyss/85"
-                      >
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-water-ocean"
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <ul className="balanced-pills mt-4 gap-2" role="list">
-                    {stage.pillars.map((tag) => (
-                      <li
-                        key={tag}
-                        className="rounded-md bg-metal-canvas px-2.5 py-1 font-mono text-[11px] font-medium text-metal-steel border border-metal-hairline"
-                      >
-                        {tag}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              </li>
-            ))}
+                    <span>
+                      {isOpen ? 'Hide Details' : 'View Details'}
+                      <span className="visually-hidden"> for {stage.title}</span>
+                    </span>
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </section>
 
-        {/* Operating Philosophy: Eliminate · Simplify · Automate */}
+        {/* 3. Visual Philosophy Strip */}
         <section
           id="approach"
-          className="border-y border-metal-hairline bg-metal-mist/60 py-16 sm:py-20"
+          className="border-y border-metal-hairline bg-metal-mist/65 py-12 sm:py-14"
         >
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="max-w-2xl">
+            <div className="mx-auto max-w-xl text-center">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
                 Operating Philosophy
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss sm:text-4xl">
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-water-abyss">
                 Eliminate · Simplify · Automate
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-metal-steel sm:text-base">
-                The same disciplined framework that guides enterprise digital transformation in
-                regulated GMP environments shapes the personal projects showcased below.
-              </p>
             </div>
 
-            <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            <ol className="mt-8 grid gap-5 md:grid-cols-3">
               {PHILOSOPHY_PILLARS.map((pillar) => (
                 <li
                   key={pillar.step}
-                  className="relative overflow-clip rounded-2xl border border-metal-hairline bg-metal-surface p-6 shadow-metal"
+                  className="relative overflow-clip rounded-2xl border border-metal-hairline bg-metal-surface p-5 text-center shadow-metal"
                 >
                   <div
                     className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-water-abyss via-water-ocean to-metal-silver"
                     aria-hidden="true"
                   />
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold tracking-widest text-water-ocean">
-                      {pillar.step}
-                    </span>
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-water-foam text-water-ocean border border-water-ocean/15">
-                      <PhilosophyIcon icon={pillar.icon} className="h-4 w-4" />
-                    </span>
+                  <PhilosophyVisual icon={pillar.icon} />
+                  <div className="mt-3 font-mono text-xs font-semibold text-water-ocean">
+                    {pillar.step}
                   </div>
-                  <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-water-abyss">
+                  <h3 className="mt-0.5 font-display text-lg font-bold tracking-tight text-water-abyss">
                     {pillar.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-metal-steel">
-                    {pillar.description}
+                  <p className="mt-1.5 text-xs leading-relaxed text-metal-steel">
+                    {pillar.caption}
                   </p>
                 </li>
               ))}
@@ -343,24 +320,18 @@ export function App() {
           </div>
         </section>
 
-        {/* Ongoing Personal Projects Showcase */}
-        <section id="projects" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        {/* 4. Visual-First 2x2 Ongoing Personal Projects Gallery */}
+        <section id="projects" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl">
+            <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
                 Ongoing Personal Projects
               </p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss sm:text-4xl">
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-water-abyss">
                 Live Apps &amp; Media Channels
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-metal-steel sm:text-base">
-                Independent products and channels actively built and maintained—putting bioprocess
-                analytics, open-data storytelling, geospatial UX, and structured communication into
-                live practice.
-              </p>
             </div>
 
-            {/* Scalable Filter Controls with Icons */}
             <div
               className="balanced-pills gap-2"
               role="group"
@@ -388,144 +359,103 @@ export function App() {
             </div>
           </div>
 
-          <ul className="mt-10 space-y-7" role="list">
+          <ul className="mt-8 grid gap-6 md:grid-cols-2" role="list">
             {visibleProjects.map((project) => {
               const isChannel = project.category === 'Media & Education';
               return (
                 <li
                   key={project.id}
-                  className="card-lift rounded-2xl border border-metal-hairline bg-metal-surface p-5 sm:p-7 lg:p-8 shadow-metal hover:border-water-ocean/35 hover:shadow-metal-hover"
+                  className="card-lift group flex flex-col justify-between overflow-clip rounded-2xl border border-metal-hairline bg-metal-surface shadow-metal hover:border-water-ocean/35 hover:shadow-metal-hover"
                 >
-                  <article className="grid gap-7 lg:grid-cols-12 lg:items-center">
-                    {/* Visual Showcase Preview */}
-                    <div className="lg:col-span-5">
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={project.accessibleCta}
-                        className="block rounded-xl focus-visible:outline-offset-4"
-                      >
-                        <ProjectVisual visual={project.visual} title={project.title} />
-                      </a>
-                    </div>
+                  <div>
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={project.accessibleCta}
+                      className="block focus-visible:outline-offset-[-3px]"
+                    >
+                      <ProjectVisual project={project} />
+                    </a>
 
-                    {/* Executive Copy */}
-                    <div className="lg:col-span-7 flex flex-col justify-between">
-                      <div>
-                        <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                          <span className="font-mono font-semibold text-metal-silver">
-                            {project.indexLabel}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-1 font-semibold text-water-ocean border border-water-ocean/20">
-                            <span
-                              className="h-1.5 w-1.5 rounded-full bg-water-current"
-                              aria-hidden="true"
-                            />
-                            {project.status}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-metal-mist px-2.5 py-1 font-medium text-water-abyss border border-metal-hairline">
-                            <CategoryIcon category={project.category} className="h-3 w-3 text-water-ocean" />
-                            <span>{project.category}</span>
-                          </span>
-                          <span className="text-metal-steel font-medium">
-                            {project.formatLabel}
-                          </span>
-                        </div>
-
-                        <h3 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] text-water-abyss sm:text-[1.75rem]">
-                          {project.title}
-                        </h3>
-                        <p className="mt-1 text-sm font-semibold text-water-ocean">
-                          {project.subtitle}
-                        </p>
-                        <p className="mt-3.5 text-sm leading-relaxed text-metal-steel sm:text-[15px]">
-                          {project.summary}
-                        </p>
-
-                        <ul className="mt-4 space-y-2" role="list">
-                          {project.highlights.map((point) => (
-                            <li
-                              key={point}
-                              className="flex items-start gap-2.5 text-sm text-water-abyss/85"
-                            >
-                              <CheckCircle2
-                                className="mt-0.5 h-4 w-4 shrink-0 text-water-ocean"
-                                aria-hidden="true"
-                              />
-                              <span>{point}</span>
-                            </li>
-                          ))}
-                        </ul>
+                    <div className="p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-0.5 font-semibold text-water-ocean border border-water-ocean/20">
+                          <CategoryIcon category={project.category} className="h-3 w-3" />
+                          <span>{project.category}</span>
+                        </span>
+                        <span className="font-mono text-[11px] font-medium text-metal-steel">
+                          {project.sourceLabel}
+                        </span>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-metal-hairline/80 pt-5">
-                        <ul className="balanced-pills gap-2" role="list">
-                          {project.tags.map((tag) => (
-                            <li
-                              key={tag}
-                              className="rounded-md bg-metal-canvas px-2.5 py-1 text-xs font-medium text-metal-steel border border-metal-hairline"
-                            >
-                              {tag}
-                            </li>
-                          ))}
-                        </ul>
+                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-water-abyss">
+                        {project.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-metal-steel">
+                        {project.summary}
+                      </p>
+                    </div>
+                  </div>
 
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={project.accessibleCta}
-                          className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-5 py-2.5 text-sm font-semibold text-metal-canvas transition-colors hover:bg-water-ocean min-h-[44px] shrink-0"
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-metal-hairline/80 bg-metal-canvas px-5 py-3.5">
+                    <ul className="balanced-pills gap-1.5" role="list">
+                      {project.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-md bg-metal-surface px-2 py-0.5 text-xs font-medium text-metal-steel border border-metal-hairline"
                         >
-                          {isChannel && <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />}
-                          <span>{project.ctaLabel}</span>
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      </div>
-                    </div>
-                  </article>
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={project.accessibleCta}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-water-abyss px-4 py-2 text-xs font-semibold text-metal-canvas transition-colors hover:bg-water-ocean min-h-[38px] shrink-0"
+                    >
+                      {isChannel && <Play className="h-3 w-3 fill-current" aria-hidden="true" />}
+                      <span>{project.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
                 </li>
               );
             })}
           </ul>
         </section>
 
-        {/* Closing LinkedIn-Only Contact Callout */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-20">
-          <div className="abyss-water-banner rounded-3xl border border-metal-silver/20 px-6 py-10 text-metal-canvas sm:px-10 sm:py-12 lg:flex lg:items-center lg:justify-between lg:gap-10">
-            <div className="max-w-2xl">
+        {/* 5. Closing LinkedIn-Only Contact Callout */}
+        <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-16">
+          <div className="abyss-water-banner rounded-3xl border border-metal-silver/20 px-6 py-9 text-metal-canvas sm:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="max-w-xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
                 Let&apos;s Connect
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl">
-                Open to Digital &amp; AI Advisory, Part-Time Consulting &amp; Industry Exchange
+              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
+                Open to Digital &amp; AI Advisory &amp; Industry Exchange
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-                Interested in collaborating on Life Sciences digital transformation, C&amp;Q / CSV
-                modernization, MES/ERP integration, or pragmatic AI adoption? Connect directly with
-                me on LinkedIn.
-              </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-0 lg:shrink-0">
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-water-abyss transition-colors hover:bg-water-glacier min-h-[44px]"
-              >
-                <Linkedin className="h-4 w-4 text-water-ocean" aria-hidden="true" />
-                <span>Connect on LinkedIn</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-            </div>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-water-abyss transition-colors hover:bg-water-glacier min-h-[44px] shrink-0"
+            >
+              <Linkedin className="h-4 w-4 text-water-ocean" aria-hidden="true" />
+              <span>Connect on LinkedIn</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-metal-hairline bg-metal-surface py-8">
+      <footer className="border-t border-metal-hairline bg-metal-surface py-7">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-metal-steel sm:flex-row sm:px-8">
           <p>
             © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
