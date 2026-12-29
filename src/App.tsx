@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowRight,
   ArrowUpRight,
   ChevronDown,
   ChevronUp,
@@ -33,7 +34,7 @@ export function App() {
   }, []);
 
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
-  const [expandedStages, setExpandedStages] = useState<Record<string, boolean>>({});
+  const [showAllDetails, setShowAllDetails] = useState(false);
 
   const visibleProjects = useMemo(
     () =>
@@ -42,10 +43,6 @@ export function App() {
         : PROJECTS.filter((p) => p.category === activeFilter),
     [activeFilter],
   );
-
-  const toggleStage = (id: string) => {
-    setExpandedStages((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
 
   return (
     <div className="min-h-dvh flex flex-col bg-metal-canvas text-water-abyss">
@@ -172,7 +169,7 @@ export function App() {
                 </div>
               </div>
 
-              {/* 3D Isometric Water & Metal Hero Artwork */}
+              {/* Simpler Water & Metal 3D Hero Sculpture with Left-Aligned Legend */}
               <div className="lg:col-span-6 animate-editorial-delay-2">
                 <HeroIsometricVisual />
               </div>
@@ -180,102 +177,140 @@ export function App() {
           </div>
         </section>
 
-        {/* 2. Compact 4-Card Visual Experience Roadmap with Expandable Details */}
+        {/* 2. Left-to-Right Experience Roadmap with Single Overall Details Toggle */}
         <section id="experience" className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
                 Career Progression · 2014 – Present
               </p>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-water-abyss">
-                Visual Experience Roadmap
+                Experience Roadmap
               </h2>
             </div>
 
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-water-ocean underline decoration-water-ocean/35 underline-offset-4 transition-colors hover:text-water-abyss hover:decoration-water-abyss min-h-[40px]"
-            >
-              <span>Full role history on LinkedIn</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                aria-expanded={showAllDetails}
+                aria-controls="experience-roadmap-grid"
+                onClick={() => setShowAllDetails((prev) => !prev)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-colors min-h-[40px] ${
+                  showAllDetails
+                    ? 'bg-water-abyss text-metal-canvas shadow-sm'
+                    : 'border border-metal-hairline bg-metal-surface text-water-abyss hover:border-water-ocean/45 hover:bg-water-foam'
+                }`}
+              >
+                <span>{showAllDetails ? 'Hide Details' : 'View Details'}</span>
+                {showAllDetails ? (
+                  <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-water-ocean underline decoration-water-ocean/35 underline-offset-4 transition-colors hover:text-water-abyss hover:decoration-water-abyss min-h-[40px]"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
 
-          <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {EXPERIENCE_TIMELINE.map((stage) => {
-              const isOpen = Boolean(expandedStages[stage.id]);
-              const detailId = `${stage.id}-details`;
-              return (
-                <li
-                  key={stage.id}
-                  className={`card-lift flex flex-col justify-between overflow-clip rounded-2xl border bg-metal-surface shadow-metal ${
-                    stage.current
-                      ? 'border-water-ocean/35 hover:shadow-metal-hover'
-                      : 'border-metal-hairline hover:border-water-ocean/35 hover:shadow-metal-hover'
-                  }`}
-                >
-                  <div>
-                    <StageVisual visualKey={stage.visualKey} current={stage.current} />
+          {/* Left-to-Right Visual Timeline Track (Desktop) */}
+          <div
+            className="relative mt-9 hidden lg:grid lg:grid-cols-4 gap-5 items-center"
+            aria-hidden="true"
+          >
+            {/* Continuous gradient progress line from Stage 01 to Stage 04 */}
+            <div className="pointer-events-none absolute left-8 right-8 top-4 h-[2px] bg-gradient-to-r from-metal-silver via-water-ocean to-water-current" />
 
-                    <div className="p-4">
-                      <div className="font-mono text-xs font-semibold text-water-ocean">
-                        {stage.stageNumber} · {stage.period}
-                      </div>
-                      <h3 className="mt-1 font-display text-base font-bold tracking-tight text-water-abyss">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-metal-steel">{stage.roleShort}</p>
-
-                      <ul className="balanced-pills mt-3 gap-1.5" role="list">
-                        {stage.chips.map((chip) => (
-                          <li
-                            key={chip}
-                            className="rounded-md bg-metal-mist px-2 py-0.5 text-xs font-medium text-water-abyss border border-metal-hairline/70"
-                          >
-                            {chip}
-                          </li>
-                        ))}
-                      </ul>
-
-                      {isOpen && (
-                        <ul
-                          id={detailId}
-                          className="mt-3.5 space-y-2 border-t border-metal-hairline pt-3 text-xs leading-relaxed text-metal-steel"
-                          role="list"
-                        >
-                          {stage.details.map((line) => (
-                            <li key={line} className="flex items-start gap-1.5">
-                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-water-ocean" aria-hidden="true" />
-                              <span>{line}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={detailId}
-                    onClick={() => toggleStage(stage.id)}
-                    className="flex w-full items-center justify-between border-t border-metal-hairline bg-metal-canvas px-4 py-2.5 text-xs font-semibold text-water-ocean transition-colors hover:bg-metal-mist hover:text-water-abyss min-h-[40px]"
-                  >
-                    <span>
-                      {isOpen ? 'Hide Details' : 'View Details'}
-                      <span className="visually-hidden"> for {stage.title}</span>
+            {EXPERIENCE_TIMELINE.map((stage, idx) => (
+              <div key={`track-${stage.id}`} className="relative flex flex-col items-start">
+                <div className="flex w-full items-center justify-between">
+                  <div className="relative z-10 flex items-center gap-2.5 bg-metal-canvas pr-3">
+                    <span
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-full font-mono text-xs font-bold ring-4 ring-metal-canvas ${
+                        stage.current
+                          ? 'bg-water-abyss text-sky-300 shadow-[0_0_0_2px_rgba(2,132,199,0.28)]'
+                          : 'bg-metal-surface text-water-ocean border border-water-ocean/45'
+                      }`}
+                    >
+                      {stage.stageNumber}
                     </span>
-                    {isOpen ? (
-                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
+                    <span className="font-mono text-xs font-semibold text-water-abyss">
+                      {stage.period}
+                    </span>
+                  </div>
+                  {idx < EXPERIENCE_TIMELINE.length - 1 && (
+                    <ArrowRight className="relative z-10 h-4 w-4 text-water-ocean bg-metal-canvas" />
+                  )}
+                </div>
+                {/* Vertical connector stem into the card below */}
+                <div className="ml-4 h-4 w-[2px] bg-metal-hairline" />
+              </div>
+            ))}
+          </div>
+
+          {/* Chronological 01 -> 04 Cards */}
+          <ol
+            id="experience-roadmap-grid"
+            className="mt-7 lg:mt-0 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {EXPERIENCE_TIMELINE.map((stage) => (
+              <li
+                key={stage.id}
+                className={`card-lift flex flex-col overflow-clip rounded-2xl border bg-metal-surface shadow-metal ${
+                  stage.current
+                    ? 'border-water-ocean/40 hover:shadow-metal-hover'
+                    : 'border-metal-hairline hover:border-water-ocean/35 hover:shadow-metal-hover'
+                }`}
+              >
+                <StageVisual stage={stage} />
+
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="font-mono text-xs font-semibold text-water-ocean lg:hidden">
+                    {stage.stageNumber} · {stage.period}
+                  </div>
+                  <h3 className="mt-1 lg:mt-0 font-display text-base font-bold tracking-tight text-water-abyss">
+                    {stage.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-metal-steel">{stage.roleShort}</p>
+
+                  <ul className="balanced-pills mt-3 gap-1.5" role="list">
+                    {stage.chips.map((chip) => (
+                      <li
+                        key={chip}
+                        className="rounded-md bg-metal-mist px-2 py-0.5 text-xs font-medium text-water-abyss border border-metal-hairline/70"
+                      >
+                        {chip}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {showAllDetails && (
+                    <ul
+                      className="mt-3.5 space-y-2 border-t border-metal-hairline pt-3 text-xs leading-relaxed text-metal-steel"
+                      role="list"
+                    >
+                      {stage.details.map((line) => (
+                        <li key={line} className="flex items-start gap-1.5">
+                          <span
+                            className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-water-ocean"
+                            aria-hidden="true"
+                          />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            ))}
           </ol>
         </section>
 

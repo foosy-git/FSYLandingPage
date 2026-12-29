@@ -19,10 +19,10 @@ export type ProjectCategory =
 export type ProjectVisualKey = 'screenshot' | 'tellmehow' | 'generic';
 
 export type TimelineStageKey =
-  | 'industry40'
-  | 'systems'
+  | 'operations'
   | 'quality-validation'
-  | 'operations';
+  | 'systems'
+  | 'industry40';
 
 export type PhilosophyIconKey = 'eliminate' | 'simplify' | 'automate';
 
@@ -52,6 +52,8 @@ export interface CareerStage {
   roleShort: string;
   current?: boolean;
   visualKey: TimelineStageKey;
+  imageSrc: string;
+  imageAlt: string;
   chips: string[];
   details: string[];
 }
@@ -75,32 +77,24 @@ export const PROFILE = {
   ],
 } as const;
 
+/**
+ * Chronological left-to-right career progression (01 → 04).
+ */
 export const EXPERIENCE_TIMELINE: CareerStage[] = [
   {
-    id: 'stage-04',
-    stageNumber: '04',
-    period: '2023 – Present',
-    title: 'Digital & AI Consulting',
-    roleShort: 'Independent · Consulting Manager',
-    current: true,
-    visualKey: 'industry40',
-    chips: ['AI & KPIs', 'Multi-Site MES', 'CSV'],
+    id: 'stage-01',
+    stageNumber: '01',
+    period: '2014 – 2016',
+    title: 'Operations & C&Q Foundation',
+    roleShort: 'Mfg Engineer · Quality Validation',
+    visualKey: 'operations',
+    imageSrc: '/images/stage-ops-iso.jpg',
+    imageAlt:
+      '3D isometric stainless steel pharmaceutical bioreactor representing GMP operations and C&Q foundation',
+    chips: ['FAT/SAT/IQ/OQ', 'PPQ', 'CAPA'],
     details: [
-      'Drove cross-functional digitization and automated KPI reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
-      'Led multi-product POMSnet & Siemens Opcenter deployments, Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship.',
-    ],
-  },
-  {
-    id: 'stage-03',
-    stageNumber: '03',
-    period: '2019 – 2023',
-    title: 'Enterprise MES & Rollouts',
-    roleShort: 'Global MES Consultant · Interim Lead',
-    visualKey: 'systems',
-    chips: ['POMSnet', 'Opcenter', 'SAP–DCS'],
-    details: [
-      'Oversaw 24×7 L1/L2 manufacturing IT support across API & Biologics plants plus US/EU POMSnet rollout and SAP (MM/WM/QM/PP) cut-over readiness.',
-      'Qualified Siemens Opcenter Recipe Designer for biotech template harmonization and built automated monitoring & verification tools.',
+      'Reviewed C&Q documents and protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation documentation workflows.',
+      'Supported purification C&Q & PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, operated PCS7 DCS, executed MES recipe C&Q protocols, and drove EBR/CAPA closure.',
     ],
   },
   {
@@ -110,6 +104,9 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     title: 'Quality Validation (C&Q)',
     roleShort: 'Quality Validation Engineer',
     visualKey: 'quality-validation',
+    imageSrc: '/images/stage-validation-iso.jpg',
+    imageAlt:
+      '3D isometric brushed titanium C&Q qualification clipboard, calibration gauge, and ocean-blue verification shield',
     chips: ['C&Q Review', 'VRB Lead', 'Audit SME'],
     details: [
       'Provided QA oversight and reviewed Commissioning & Qualification (C&Q) protocols and deliverables across greenfield Biotech & brownfield API utilities and equipment.',
@@ -117,16 +114,36 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     ],
   },
   {
-    id: 'stage-01',
-    stageNumber: '01',
-    period: '2014 – 2016',
-    title: 'Operations & C&Q Foundation',
-    roleShort: 'Mfg Engineer · Quality Validation',
-    visualKey: 'operations',
-    chips: ['FAT/SAT/IQ/OQ', 'PPQ', 'CAPA'],
+    id: 'stage-03',
+    stageNumber: '03',
+    period: '2019 – 2023',
+    title: 'Enterprise MES & Rollouts',
+    roleShort: 'Global MES Consultant · Interim Lead',
+    visualKey: 'systems',
+    imageSrc: '/images/stage-mes-iso.jpg',
+    imageAlt:
+      '3D isometric cleanroom MES touch terminal connected by blue optical conduits to enterprise server modules',
+    chips: ['POMSnet', 'Opcenter', 'SAP–DCS'],
     details: [
-      'Reviewed C&Q documents and protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation documentation workflows.',
-      'Supported purification C&Q & PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, operated PCS7 DCS, executed MES recipe C&Q protocols, and drove EBR/CAPA closure.',
+      'Oversaw 24×7 L1/L2 manufacturing IT support across API & Biologics plants plus US/EU POMSnet rollout and SAP (MM/WM/QM/PP) cut-over readiness.',
+      'Qualified Siemens Opcenter Recipe Designer for biotech template harmonization and built automated monitoring & verification tools.',
+    ],
+  },
+  {
+    id: 'stage-04',
+    stageNumber: '04',
+    period: '2023 – Present',
+    title: 'Digital & AI Consulting',
+    roleShort: 'Independent · Consulting Manager',
+    current: true,
+    visualKey: 'industry40',
+    imageSrc: '/images/stage-ai-iso.jpg',
+    imageAlt:
+      '3D isometric frosted-glass analytics tablet with ascending navy and ocean-blue KPI bars and floating AI crystal prism',
+    chips: ['AI & KPIs', 'Multi-Site MES', 'CSV'],
+    details: [
+      'Drove cross-functional digitization and automated KPI reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
+      'Led multi-product POMSnet & Siemens Opcenter deployments, Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship.',
     ],
   },
 ];
