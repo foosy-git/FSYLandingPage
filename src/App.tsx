@@ -88,7 +88,7 @@ export function App() {
                   href="#projects"
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
-                  Projects
+                  Personal Projects
                 </a>
               </li>
             </ul>

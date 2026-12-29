@@ -168,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Batch Vision',
     subtitle: 'Bioprocess CPV & Golden Batch Analytics Workbench',
     summary:
-      'An MSAT and Quality analytics workbench for 100,000 L fed-batch bioprocessing—uniting an interactive P&ID digital twin, ±2σ/±3σ Golden Batch trajectory monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR capability reporting across 100 industrial fermentation lots.',
+      'An independent MSAT and Quality analytics workbench built exclusively on the open-source IndPenSim V3.1 industrial fermentation dataset (no proprietary or client data)—uniting an interactive 100,000 L P&ID digital twin, ±2σ/±3σ Golden Batch monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR reporting.',
     category: 'Biopharma & Industry 4.0',
     formatLabel: 'Web Application',
     status: 'Live',
@@ -177,11 +177,11 @@ export const PROJECTS: ProjectItem[] = [
     accessibleCta: 'Launch Batch Vision live web application',
     domainLabel: 'batchvision.cloud.run',
     highlights: [
-      'Interactive R-201 bioreactor digital twin with live playback, sensor inspection, and ±3σ excursion replay across 113,935 sensor records',
-      '4-component PCA Multivariate SPC (Hotelling’s T² & SPE) with automated root-cause sensor attribution and QA disposition guidance',
-      'Stage 3 CPV & APQR capability benchmarking (Cp/Cpk, Ppk, Nelson Run-Rules) comparing Recipe, Operator, and Raman PAT control regimes',
+      'Built 100% on publicly published open-source benchmark data (IndPenSim V3.1 · 100 lots, 113,935 sensor records)',
+      'Interactive R-201 bioreactor digital twin with live playback, sensor inspection, and ±3σ excursion replay',
+      '4-component PCA Multivariate SPC (Hotelling’s T² & SPE) and Stage 3 CPV / APQR capability benchmarking (Cp/Cpk, Ppk, Nelson Run-Rules)',
     ],
-    tags: ['Bioprocess CPV', 'Digital Twin', 'Multivariate SPC'],
+    tags: ['Open-Source Data', 'Digital Twin', 'Bioprocess CPV', 'Multivariate SPC'],
     visual: 'batchvision',
   },
   {
