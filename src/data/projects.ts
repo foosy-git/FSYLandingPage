@@ -168,7 +168,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Batch Vision',
     subtitle: 'Bioprocess CPV & Golden Batch Analytics Workbench',
     summary:
-      'An independent MSAT and Quality analytics workbench built exclusively on the open-source IndPenSim V3.1 industrial fermentation dataset (no proprietary or client data)—uniting an interactive 100,000 L P&ID digital twin, ±2σ/±3σ Golden Batch monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR reporting.',
+      'An independent MSAT and Quality analytics workbench built exclusively on the open-source IndPenSim V3.1 industrial fermentation dataset—uniting an interactive 100,000 L P&ID digital twin, ±2σ/±3σ Golden Batch monitoring, Multivariate SPC (PCA T² & SPE), and FDA Stage 3 CPV / APQR reporting.',
     category: 'Biopharma & Industry 4.0',
     formatLabel: 'Web Application',
     status: 'Live',
