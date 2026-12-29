@@ -12,6 +12,7 @@ import {
 import {
   CAPABILITIES,
   CREDENTIALS,
+  EXPERIENCE_TIMELINE,
   PHILOSOPHY_PILLARS,
   PROFILE,
   PROJECTS,
@@ -101,7 +102,7 @@ export function App() {
                   href="#experience"
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
-                  Background
+                  Experience
                 </a>
               </li>
             </ul>
@@ -192,7 +193,7 @@ export function App() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-metal-steel">
               <span className="font-mono text-[11px] uppercase tracking-widest text-metal-silver">
-                Industry Experience Across
+                Industry &amp; Client Experience Across
               </span>
               <ul className="flex flex-wrap items-center gap-x-3 gap-y-1.5" role="list">
                 {PROFILE.organizations.map((org) => (
@@ -488,7 +489,7 @@ export function App() {
           </ol>
         </section>
 
-        {/* Industry Background & Capabilities */}
+        {/* Industry Background, Capabilities & Experience Timeline */}
         <section
           id="experience"
           className="border-t border-metal-hairline bg-metal-surface py-16 sm:py-20"
@@ -497,15 +498,15 @@ export function App() {
             <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-4">
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
-                  Consulting &amp; Domain Depth
+                  Experience &amp; Domain Depth
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss">
-                  Bridging Business, Operations &amp; Modern AI
+                  Bridging Operations, Validation &amp; Modern AI
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-metal-steel">
-                  Partnering with local and global Life Sciences organizations to modernize
-                  manufacturing systems, streamline regulated processes, and deliver pragmatic AI
-                  and data solutions.
+                  Over 12 years across global pharmaceutical and biotech manufacturing—spanning
+                  quality validation (C&amp;Q protocol review &amp; CSV), downstream operations,
+                  multi-site MES/SAP integration, and digital &amp; AI consulting.
                 </p>
                 <div className="mt-6">
                   <a
@@ -514,7 +515,7 @@ export function App() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-semibold text-water-ocean underline decoration-water-ocean/35 underline-offset-4 hover:text-water-abyss hover:decoration-water-abyss min-h-[40px]"
                   >
-                    <span>View full experience on LinkedIn</span>
+                    <span>View full profile on LinkedIn</span>
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </a>
                 </div>
@@ -537,7 +538,7 @@ export function App() {
 
                 <div className="mt-6 rounded-xl border border-metal-hairline bg-metal-mist/65 p-5">
                   <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-metal-steel">
-                    Education &amp; Selected Certifications
+                    Education &amp; Certifications
                   </h3>
                   <ul className="balanced-pills mt-3 gap-2" role="list">
                     {CREDENTIALS.map((cred) => (
@@ -551,6 +552,82 @@ export function App() {
                   </ul>
                 </div>
               </div>
+            </div>
+
+            {/* Chronological Experience Timeline */}
+            <div className="mt-14 border-t border-metal-hairline pt-12">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
+                    Career Timeline
+                  </p>
+                  <h3 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-water-abyss sm:text-3xl">
+                    Industry Experience (2014 – Present)
+                  </h3>
+                </div>
+                <p className="font-mono text-xs text-metal-steel">
+                  Singapore · Global US / EU Programs
+                </p>
+              </div>
+
+              <ol className="relative mt-8 space-y-6 border-l border-metal-hairline pl-6 sm:pl-8">
+                {EXPERIENCE_TIMELINE.map((item) => (
+                  <li key={`${item.organization}-${item.period}`} className="relative">
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[29px] sm:-left-[37px] top-6 h-3 w-3 rounded-full ring-4 ring-metal-surface ${
+                        item.current
+                          ? 'bg-water-current shadow-[0_0_0_3px_rgba(2,132,199,0.2)]'
+                          : 'bg-water-abyss'
+                      }`}
+                    />
+
+                    <article className="rounded-2xl border border-metal-hairline bg-metal-canvas p-5 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <h4 className="font-display text-lg font-bold tracking-tight text-water-abyss sm:text-xl">
+                            {item.organization}
+                          </h4>
+                          {item.current && (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-0.5 text-[11px] font-semibold text-water-ocean border border-water-ocean/20">
+                              <span
+                                className="h-1.5 w-1.5 rounded-full bg-water-current"
+                                aria-hidden="true"
+                              />
+                              Current
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-mono text-xs font-semibold text-water-ocean">
+                          {item.period}
+                        </span>
+                      </div>
+
+                      <p className="mt-1 text-sm font-semibold text-metal-steel">
+                        {item.role} · {item.location}
+                      </p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-metal-steel">
+                        {item.summary}
+                      </p>
+
+                      <ul className="mt-3.5 space-y-2 border-t border-metal-hairline/80 pt-3.5" role="list">
+                        {item.highlights.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm text-water-abyss/85"
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-water-ocean"
+                              aria-hidden="true"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
