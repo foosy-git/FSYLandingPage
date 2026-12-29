@@ -46,14 +46,14 @@ export interface ProjectItem {
   visual: ProjectVisualKey;
 }
 
-export interface ExperienceItem {
+export interface CareerStage {
   period: string;
-  organization: string;
-  role: string;
-  location: string;
+  area: string;
+  title: string;
+  organizations: string[];
   current?: boolean;
   summary: string;
-  highlights: string[];
+  keyFocus: string[];
 }
 
 export const PROFILE = {
@@ -238,67 +238,42 @@ export const CAPABILITIES = [
   },
 ] as const;
 
-export const EXPERIENCE_TIMELINE: ExperienceItem[] = [
+export const EXPERIENCE_TIMELINE: CareerStage[] = [
   {
-    period: 'Apr 2026 – Present',
-    organization: 'Independent Consultant',
-    role: 'Life Sciences Digital & AI Consultant',
-    location: 'Singapore',
+    period: '2023 – Present',
+    area: 'Digital, AI & Advisory',
+    title: 'Digital & AI Transformation Consulting',
+    organizations: ['Independent Consultant (2026–Present)', 'NNIT (2023–2026)'],
     current: true,
     summary:
-      'Partnering with local and global Life Sciences organizations to accelerate digital transformation, modernize manufacturing operations, and scale pragmatic AI and data solutions.',
-    highlights: [
-      'Digital & AI product strategy, MES/ERP lifecycle advisory, data & KPI reporting pipelines, CSV strategy, and engineering team mentorship',
-      'Available for part-time consulting engagements focused on operational streamlining and AI-enabled solutions',
+      'Leading multi-site Life Sciences digital transformation, AI & data solutions, and consulting teams across AbbVie (California & Singapore) and GSK Vaccines Singapore.',
+    keyFocus: [
+      'Digital & AI product strategy, automated KPI reporting, and workflow digitization across MFG, QA, QC, MSAT & SCM',
+      'Multi-product MES deployments (POMSnet, Siemens Opcenter), Full EBR (MES–SAP–DeltaV / OISPI) integration, and CSV strategy',
     ],
   },
   {
-    period: 'Mar 2023 – Apr 2026',
-    organization: 'NNIT',
-    role: 'Consulting Manager (Manufacturing Systems & Digital Solutions)',
-    location: 'Singapore',
+    period: '2019 – 2023',
+    area: 'Enterprise MES & Integration',
+    title: 'Global & Site MES Architecture',
+    organizations: ['Sanofi (2022–2023)', 'AbbVie (2019–2022)'],
     summary:
-      'Led consulting engagements and mentored delivery teams across Manufacturing Systems Management, Digital Solutions Development, and CSV for global biopharma clients.',
-    highlights: [
-      'AbbVie California (2025–2026): Drove digital transformation across MFG, ENG, QA, QC, BEX, MSAT, and SCM to automate manual processes and KPI reporting',
-      'AbbVie Singapore (2023–2026): Led POMSnet MES consulting team and Full EBR (MES–SAP–DeltaV) recipe qualification for Biotech NPI programs',
-      'GSK Vaccines Singapore (2024–2026): Directed multi-product, multi-facility Siemens Opcenter MES deployment, MES/SAP/OISPI integration, and CSV delivery',
+      'Directed site and global MES rollouts across Sanofi EVF Singapore and AbbVie (Singapore, US & EU), harmonizing biotech template recipes and enterprise system integration.',
+    keyFocus: [
+      '24×7 L1/L2 MES & SAP–MES–DeltaV support across API & Biologics plants plus US/EU POMSnet deployment',
+      'Qualified Siemens Opcenter Recipe Designer and built automated monitoring, verification & reporting tools',
     ],
   },
   {
-    period: 'Aug 2022 – Feb 2023',
-    organization: 'Sanofi',
-    role: 'Integrated Manufacturing Solutions Coordinator (EVF Singapore)',
-    location: 'Singapore',
+    period: '2014 – 2019',
+    area: 'Quality Validation & Operations',
+    title: 'C&Q Validation & Biopharma Operations',
+    organizations: ['AbbVie (2016–2019)', 'Shire (2014–2016)'],
     summary:
-      'Coordinated team resources, schedule, and Siemens Opcenter MES deployment strategy for the Evolutive Vaccine Facility (EVF) Singapore project.',
-    highlights: [
-      'Collaborated with site and global teams on biotech template recipe harmonization and digital systems integration strategy',
-      'Qualified Siemens Opcenter Recipe Designer developing template recipes for biotech manufacturing processes',
-    ],
-  },
-  {
-    period: 'Jul 2016 – Aug 2022',
-    organization: 'AbbVie',
-    role: 'Global MES Consultant (US/EU) · Interim MES Lead · MES Analyst · Quality Validation Engineer',
-    location: 'Singapore',
-    summary:
-      'Six-year progression from Quality Validation (C&Q QA oversight) into site MES leadership and global US/EU POMSnet MES deployment.',
-    highlights: [
-      'Global MES Consultant & Interim MES Lead (2020–2022): Led 24×7 L1/L2 support across API & Biologics plants, US/EU POMSnet & MES-SAP integration rollout, and built automated monitoring and reporting tools',
-      'Quality Validation Engineer (2016–2019): Reviewed C&Q deliverables and protocols for greenfield Biotech and brownfield API plants (clean utilities, process & support equipment), led Validation Review Boards, managed change control/exceptions, and served as validation audit SME',
-    ],
-  },
-  {
-    period: 'Jan 2014 – Jul 2016',
-    organization: 'Shire',
-    role: 'Manufacturing Engineer · Quality Validation Associate',
-    location: 'Singapore',
-    summary:
-      'Foundation spanning Quality Validation protocol review (FAT/SAT/IQ/OQ) and downstream biomanufacturing engineering across MES and DCS operations.',
-    highlights: [
-      'Manufacturing Engineer (2014–2016): Supported purification C&Q and PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, developed/executed MES recipe C&Q protocols interfaced with PCS7 DCS & ERP, and drove EBR exception & CAPA closure',
-      'Quality Validation Associate (2014): Reviewed C&Q documents and protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation document workflows',
+      'Built a regulated-operations foundation reviewing Commissioning & Qualification (C&Q) protocols alongside downstream biomanufacturing engineering and validation audit readiness.',
+    keyFocus: [
+      'QA oversight and review of C&Q documents & protocols (FAT/SAT/IQ/OQ) for greenfield Biotech and brownfield API plants',
+      'Downstream purification, chromatography & bulk fill operations, Validation Review Boards, change control, PPQ & CAPA closure',
     ],
   },
 ];

@@ -554,15 +554,15 @@ export function App() {
               </div>
             </div>
 
-            {/* Chronological Experience Timeline */}
+            {/* Summarized Career Timeline Grouped by Key Area */}
             <div className="mt-14 border-t border-metal-hairline pt-12">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
-                    Career Timeline
+                    Career Arc · 2014 – Present
                   </p>
                   <h3 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-water-abyss sm:text-3xl">
-                    Industry Experience (2014 – Present)
+                    Experience Grouped by Key Area
                   </h3>
                 </div>
                 <p className="font-mono text-xs text-metal-steel">
@@ -570,61 +570,69 @@ export function App() {
                 </p>
               </div>
 
-              <ol className="relative mt-8 space-y-6 border-l border-metal-hairline pl-6 sm:pl-8">
-                {EXPERIENCE_TIMELINE.map((item) => (
-                  <li key={`${item.organization}-${item.period}`} className="relative">
-                    <span
-                      aria-hidden="true"
-                      className={`absolute -left-[29px] sm:-left-[37px] top-6 h-3 w-3 rounded-full ring-4 ring-metal-surface ${
-                        item.current
-                          ? 'bg-water-current shadow-[0_0_0_3px_rgba(2,132,199,0.2)]'
-                          : 'bg-water-abyss'
-                      }`}
-                    />
-
-                    <article className="rounded-2xl border border-metal-hairline bg-metal-canvas p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2.5">
-                          <h4 className="font-display text-lg font-bold tracking-tight text-water-abyss sm:text-xl">
-                            {item.organization}
-                          </h4>
-                          {item.current && (
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-0.5 text-[11px] font-semibold text-water-ocean border border-water-ocean/20">
-                              <span
-                                className="h-1.5 w-1.5 rounded-full bg-water-current"
-                                aria-hidden="true"
-                              />
-                              Current
-                            </span>
-                          )}
-                        </div>
+              <ol className="mt-8 grid gap-6 lg:grid-cols-3">
+                {EXPERIENCE_TIMELINE.map((stage) => (
+                  <li
+                    key={stage.period}
+                    className="flex flex-col justify-between rounded-2xl border border-metal-hairline bg-metal-canvas p-6 shadow-metal"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-xs font-semibold text-water-ocean">
-                          {item.period}
+                          {stage.period}
                         </span>
-                      </div>
-
-                      <p className="mt-1 text-sm font-semibold text-metal-steel">
-                        {item.role} · {item.location}
-                      </p>
-                      <p className="mt-2.5 text-sm leading-relaxed text-metal-steel">
-                        {item.summary}
-                      </p>
-
-                      <ul className="mt-3.5 space-y-2 border-t border-metal-hairline/80 pt-3.5" role="list">
-                        {item.highlights.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="flex items-start gap-2.5 text-sm text-water-abyss/85"
-                          >
-                            <CheckCircle2
-                              className="mt-0.5 h-4 w-4 shrink-0 text-water-ocean"
+                        {stage.current ? (
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-water-foam px-2.5 py-0.5 text-[11px] font-semibold text-water-ocean border border-water-ocean/20">
+                            <span
+                              className="h-1.5 w-1.5 rounded-full bg-water-current"
                               aria-hidden="true"
                             />
-                            <span>{bullet}</span>
-                          </li>
+                            Current
+                          </span>
+                        ) : (
+                          <span className="rounded-full bg-metal-surface px-2.5 py-0.5 text-[11px] font-medium text-metal-steel border border-metal-hairline">
+                            {stage.area}
+                          </span>
+                        )}
+                      </div>
+
+                      <h4 className="mt-3 font-display text-xl font-bold tracking-tight text-water-abyss">
+                        {stage.title}
+                      </h4>
+
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {stage.organizations.map((org) => (
+                          <span
+                            key={org}
+                            className="rounded-md bg-metal-surface px-2 py-0.5 font-mono text-[11px] font-medium text-water-abyss border border-metal-hairline"
+                          >
+                            {org}
+                          </span>
                         ))}
-                      </ul>
-                    </article>
+                      </div>
+
+                      <p className="mt-3.5 text-sm leading-relaxed text-metal-steel">
+                        {stage.summary}
+                      </p>
+                    </div>
+
+                    <ul
+                      className="mt-4 space-y-2 border-t border-metal-hairline/80 pt-4"
+                      role="list"
+                    >
+                      {stage.keyFocus.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-water-abyss/85"
+                        >
+                          <CheckCircle2
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-water-ocean"
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ol>
