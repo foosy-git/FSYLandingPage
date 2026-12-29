@@ -22,19 +22,11 @@ export type ProjectVisualKey =
   | 'tellmehow'
   | 'generic';
 
-export type CapabilityIconKey =
-  | 'operations'
-  | 'quality-validation'
-  | 'csv'
-  | 'systems'
-  | 'industry40';
-
 export type TimelineIconKey =
   | 'industry40'
   | 'systems'
   | 'quality-validation'
-  | 'operations'
-  | 'file-check';
+  | 'operations';
 
 export type PhilosophyIconKey = 'eliminate' | 'simplify' | 'automate';
 
@@ -64,22 +56,8 @@ export interface CareerStage {
   roleSummary: string;
   current?: boolean;
   icon: TimelineIconKey;
-  summary: string;
   keyFocus: string[];
   pillars: string[];
-}
-
-export interface CapabilityItem {
-  title: string;
-  detail: string;
-  icon: CapabilityIconKey;
-  featured?: boolean;
-}
-
-export interface GmpPillar {
-  label: string;
-  sublabel: string;
-  icon: CapabilityIconKey;
 }
 
 export const PROFILE = {
@@ -91,43 +69,15 @@ export const PROFILE = {
   heroLead:
     'Bridging biopharma operations, quality validation, digital systems, and pragmatic AI.',
   heroBio:
-    'With 12+ years spanning pharmaceutical manufacturing operations, quality validation (C&Q document & protocol review), computerized systems validation (CSV), enterprise MES/SAP integration, and Industry 4.0 transformation, I work by an Eliminate · Simplify · Automate philosophy—turning complex regulated workflows and data into scalable, user-ready solutions.',
+    '12+ years across regulated pharmaceutical and biotech manufacturing—applying an Eliminate · Simplify · Automate philosophy to turn complex workflows, validation rigor, and enterprise data into scalable, user-ready solutions.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
   stats: [
     { value: '12+ Years', label: 'Regulated Biopharma & Industry 4.0' },
-    { value: '5 Domains', label: 'Ops · Quality C&Q · CSV · MES · AI' },
-    { value: 'End-to-End', label: 'Strategy, Validation & Product Delivery' },
+    { value: 'SG · US · EU', label: 'Multi-Site Global Delivery' },
+    { value: 'End-to-End', label: 'Floor, Validation & Digital AI' },
   ],
 } as const;
-
-export const CROSS_FUNCTIONAL_PILLARS: GmpPillar[] = [
-  {
-    label: 'Operations',
-    sublabel: 'Biotech & API Floor',
-    icon: 'operations',
-  },
-  {
-    label: 'Quality C&Q',
-    sublabel: 'FAT/SAT/IQ/OQ Review',
-    icon: 'quality-validation',
-  },
-  {
-    label: 'Validation (CSV)',
-    sublabel: 'EBR & Audit Readiness',
-    icon: 'csv',
-  },
-  {
-    label: 'Digital Systems',
-    sublabel: 'MES · SAP · DCS',
-    icon: 'systems',
-  },
-  {
-    label: 'Industry 4.0 & AI',
-    sublabel: 'KPIs & AI Workflows',
-    icon: 'industry40',
-  },
-];
 
 export const EXPERIENCE_TIMELINE: CareerStage[] = [
   {
@@ -135,11 +85,10 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     period: '2023 – Present',
     area: 'Digital, AI & Advisory',
     title: 'Digital & AI Value Stream Consulting',
-    roleSummary: 'Independent Consultant · Consulting Manager (Manufacturing Systems & Digital Solutions)',
+    roleSummary:
+      'Independent Consultant · Consulting Manager (Manufacturing Systems & Digital Solutions)',
     current: true,
     icon: 'industry40',
-    summary:
-      'Partnering with local and global Life Sciences organizations across US and Singapore sites to lead digital transformation, modernize manufacturing systems, and deploy pragmatic AI and KPI reporting solutions.',
     keyFocus: [
       'Drove cross-functional digitization and automated KPI reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM',
       'Led multi-product, multi-facility MES deployments (POMSnet, Siemens Opcenter), Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship',
@@ -151,13 +100,12 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     period: '2019 – 2023',
     area: 'Enterprise Digital Systems',
     title: 'Global & Site MES Architecture & Integration',
-    roleSummary: 'Integrated Manufacturing Solutions Coordinator · Global MES Consultant (US/EU) · Interim MES Lead',
+    roleSummary:
+      'Integrated Manufacturing Solutions Coordinator · Global MES Consultant (US/EU) · Interim MES Lead',
     icon: 'systems',
-    summary:
-      'Directed site and global MES execution across greenfield vaccine and commercial API/Biologics plants—bridging enterprise IT, automation, and shop-floor adoption.',
     keyFocus: [
-      'Oversaw 24×7 L1/L2 support and SAP–MES–DeltaV integration across two plants, plus US/EU POMSnet rollout and cut-over readiness',
-      'Qualified Siemens Opcenter Recipe Designer for biotech template harmonization and built automated monitoring, verification & reporting tools',
+      'Oversaw 24×7 L1/L2 manufacturing IT support across API & Biologics plants plus US/EU POMSnet rollout and SAP (MM/WM/QM/PP) integration cut-over readiness',
+      'Qualified Siemens Opcenter Recipe Designer for biotech template harmonization and built automated system monitoring, verification, and reporting tools',
     ],
     pillars: ['POMSnet & Opcenter', 'MES–SAP–DeltaV', 'Global Rollouts'],
   },
@@ -168,26 +116,22 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     title: 'Quality Validation & C&Q Protocol Oversight',
     roleSummary: 'Quality Validation Engineer — Greenfield Biotech & Brownfield API Plants',
     icon: 'quality-validation',
-    summary:
-      'Provided Quality Validation oversight across greenfield Biotech and brownfield API capital projects—reviewing commissioning and qualification deliverables to ensure cGMP and regulatory compliance.',
     keyFocus: [
-      'Reviewed C&Q documents and protocols for clean utilities, process equipment, and support equipment (autoclaves, glasswashers, freezers, benchtop systems)',
-      'Led site Validation Review Board meetings, managed exception reporting & change control, and served as SME during internal and external regulatory audits',
+      'Provided QA oversight and reviewed Commissioning & Qualification (C&Q) deliverables and protocols for clean utilities, process equipment, and support equipment',
+      'Led site Validation Review Board meetings, managed change control & exception reporting, and served as validation SME across internal and external regulatory audits',
     ],
-    pillars: ['C&Q Document Review', 'Validation Review Board', 'Audit SME'],
+    pillars: ['C&Q Protocol Review', 'Validation Review Board', 'Audit SME'],
   },
   {
     stageNumber: '01',
     period: '2014 – 2016',
-    area: 'Operations & Validation Foundation',
+    area: 'Operations & C&Q Foundation',
     title: 'Biopharma Manufacturing & C&Q Execution',
     roleSummary: 'Manufacturing Engineer · Quality Validation Associate',
     icon: 'operations',
-    summary:
-      'Built hands-on regulated GMP credibility reviewing FAT/SAT/IQ/OQ validation protocols before transitioning into downstream biomanufacturing engineering and MES/DCS operations.',
     keyFocus: [
-      'Reviewed C&Q protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation documentation workflows',
-      'Supported purification C&Q & PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, executed MES recipe C&Q protocols interfaced with PCS7 DCS & ERP, and drove EBR exception & CAPA closure',
+      'Reviewed C&Q documents and protocols (FAT/SAT/IQ/OQ) for cGMP compliance, updated validation SOPs, and streamlined validation documentation workflows',
+      'Supported purification C&Q & PPQ runs, served as downstream chromatography, bulk fill & Siemens Opcenter MES SME/trainer, operated PCS7 DCS, executed MES recipe C&Q protocols, and drove EBR/CAPA closure',
     ],
     pillars: ['FAT/SAT/IQ/OQ', 'Downstream Operations', 'PPQ & CAPA'],
   },
@@ -216,40 +160,6 @@ export const PHILOSOPHY_PILLARS = [
       'Deploy pragmatic integrations, validated data pipelines, and AI-assisted workflows that scale reliably and deliver measurable business value.',
   },
 ] as const;
-
-export const CAPABILITIES: CapabilityItem[] = [
-  {
-    title: 'GMP Manufacturing Operations',
-    icon: 'operations',
-    detail:
-      'Downstream chromatography, final bulk fill, purification C&Q, PPQ execution, batch review, EBR exception closure, deviation investigations, and CAPA implementation.',
-  },
-  {
-    title: 'Quality Validation & C&Q Oversight',
-    icon: 'quality-validation',
-    detail:
-      'QA oversight and review of Commissioning & Qualification documents and protocols (FAT/SAT/IQ/OQ) across clean utilities and process equipment, Validation Review Boards, change control, and regulatory audit SME support.',
-  },
-  {
-    title: 'Computerized Systems Validation (CSV) & EBR',
-    icon: 'csv',
-    detail:
-      'Risk-aligned CSV strategy, Full EBR recipe design, testing, and qualification (MES–SAP–DeltaV / OISPI), and inspection readiness across global biopharma facilities.',
-  },
-  {
-    title: 'Enterprise Digital Systems (MES, SAP & DCS)',
-    icon: 'systems',
-    detail:
-      'Multi-site design, deployment, and integration across POMSnet, Siemens Opcenter, Emerson Syncade, SAP (MM/WM/QM/PP), and end-user DCS operations (Emerson DeltaV, Siemens PCS7).',
-  },
-  {
-    title: 'Industry 4.0, Data Intelligence & Pragmatic AI',
-    icon: 'industry40',
-    featured: true,
-    detail:
-      'End-to-end digital & AI product delivery, cross-functional process digitization, automated KPI reporting pipelines, custom AI-assisted software lifecycle management, and engineering team mentorship.',
-  },
-];
 
 export const PROJECTS: ProjectItem[] = [
   {

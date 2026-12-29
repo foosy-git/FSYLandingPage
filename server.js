@@ -36,7 +36,7 @@ function cacheControlFor(filePath) {
     return 'public, max-age=31536000, immutable';
   }
   if (filePath.endsWith('.html')) {
-    return 'public, max-age=0, must-revalidate';
+    return 'no-cache, no-store, must-revalidate';
   }
   return 'public, max-age=86400';
 }

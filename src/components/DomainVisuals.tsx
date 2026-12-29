@@ -6,19 +6,17 @@ import {
   ClipboardCheck,
   Cpu,
   Factory,
-  FileCheck2,
+  Globe,
   Layers,
   MapPin,
   Network,
   PlayCircle,
-  ShieldCheck,
+  Scissors,
   SlidersHorizontal,
   Sparkles,
   Workflow,
-  Scissors,
 } from 'lucide-react';
 import type {
-  CapabilityIconKey,
   PhilosophyIconKey,
   ProjectCategory,
   TimelineIconKey,
@@ -28,7 +26,7 @@ export function DomainIcon({
   icon,
   className = 'h-5 w-5',
 }: {
-  icon: CapabilityIconKey | TimelineIconKey;
+  icon: TimelineIconKey;
   className?: string;
 }) {
   switch (icon) {
@@ -36,16 +34,10 @@ export function DomainIcon({
       return <Factory className={className} aria-hidden="true" />;
     case 'quality-validation':
       return <ClipboardCheck className={className} aria-hidden="true" />;
-    case 'csv':
-      return <ShieldCheck className={className} aria-hidden="true" />;
     case 'systems':
       return <Network className={className} aria-hidden="true" />;
     case 'industry40':
       return <Cpu className={className} aria-hidden="true" />;
-    case 'file-check':
-      return <FileCheck2 className={className} aria-hidden="true" />;
-    default:
-      return <Layers className={className} aria-hidden="true" />;
   }
 }
 
@@ -95,19 +87,18 @@ export function StatIcon({
   className?: string;
 }) {
   if (index === 0) return <Award className={className} aria-hidden="true" />;
-  if (index === 1) return <ShieldCheck className={className} aria-hidden="true" />;
+  if (index === 1) return <Globe className={className} aria-hidden="true" />;
   return <Sparkles className={className} aria-hidden="true" />;
 }
 
 /**
- * Architectural diagram illustrating how GMP Manufacturing Operations,
- * Quality Validation (C&Q), and CSV form the regulated foundation powering
- * Enterprise Digital Systems and Industry 4.0 / Pragmatic AI value streams.
+ * Single visual anchor in the Hero showing how GMP Operations, Quality C&Q,
+ * and CSV/EBR support Enterprise Digital Systems and Industry 4.0 / Pragmatic AI.
  */
 export function CrossFunctionalDiagram() {
   return (
     <div
-      className="rounded-2xl border border-metal-hairline bg-metal-canvas p-5 sm:p-6 shadow-metal"
+      className="rounded-2xl border border-metal-hairline bg-metal-surface/95 p-5 sm:p-6 shadow-metal"
       aria-label="Cross-functional architecture connecting Operations, Quality Validation, and CSV to Digital Systems and Industry 4.0"
     >
       <div className="flex items-center justify-between gap-2 border-b border-metal-hairline pb-3">
@@ -122,7 +113,7 @@ export function CrossFunctionalDiagram() {
       {/* Top Tier: Industry 4.0 & Pragmatic AI */}
       <div className="mt-4 rounded-xl bg-gradient-to-r from-water-abyss via-water-deep to-[#0E3A5C] p-4 text-white border border-metal-silver/20">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-sky-300">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/10 text-sky-300">
             <Cpu className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
@@ -130,7 +121,7 @@ export function CrossFunctionalDiagram() {
               Industry 4.0, Data Analytics &amp; Pragmatic AI
             </div>
             <div className="text-[11px] text-slate-300">
-              Automated KPI Reporting · AI Workflows · Digital Product Delivery
+              Automated KPI Reporting · AI Workflows · Product Delivery
             </div>
           </div>
         </div>
@@ -139,8 +130,20 @@ export function CrossFunctionalDiagram() {
       {/* Connector arrows */}
       <div className="flex justify-center py-2" aria-hidden="true">
         <svg viewBox="0 0 240 22" className="w-48 h-5" fill="none">
-          <path d="M120 20V4M120 4L115 9M120 4L125 9" stroke="#0E5A8A" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M40 20V12H200V20" stroke="#94A3B8" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M120 20V4M120 4L115 9M120 4L125 9"
+            stroke="#0E5A8A"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M40 20V12H200V20"
+            stroke="#94A3B8"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </div>
 
@@ -155,7 +158,7 @@ export function CrossFunctionalDiagram() {
               Enterprise Digital Systems &amp; Integration
             </div>
             <div className="mt-0.5 text-[11px] text-metal-steel">
-              MES (POMSnet · Opcenter · Syncade) · SAP (MM/WM/QM/PP) · DCS (DeltaV · PCS7)
+              MES (POMSnet · Opcenter · Syncade) · SAP · DCS (DeltaV · PCS7)
             </div>
           </div>
         </div>
@@ -164,7 +167,13 @@ export function CrossFunctionalDiagram() {
       {/* Connector arrows */}
       <div className="flex justify-center py-2" aria-hidden="true">
         <svg viewBox="0 0 240 22" className="w-48 h-5" fill="none">
-          <path d="M120 20V4M40 20V10H200V20" stroke="#94A3B8" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M120 20V4M40 20V10H200V20"
+            stroke="#94A3B8"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
           <circle cx="40" cy="19" r="2.2" fill="#0E5A8A" />
           <circle cx="120" cy="19" r="2.2" fill="#0E5A8A" />
           <circle cx="200" cy="19" r="2.2" fill="#0E5A8A" />
@@ -173,7 +182,7 @@ export function CrossFunctionalDiagram() {
 
       {/* Foundation Tier: 3 Regulated GMP Pillars */}
       <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-lg border border-metal-hairline bg-white p-2.5 text-center">
+        <div className="rounded-lg border border-metal-hairline bg-metal-canvas p-2.5 text-center">
           <Factory className="mx-auto h-4 w-4 text-water-ocean" aria-hidden="true" />
           <div className="mt-1.5 font-display text-[11px] font-bold text-water-abyss">
             Operations
@@ -182,7 +191,7 @@ export function CrossFunctionalDiagram() {
             Biotech &amp; API Floor
           </div>
         </div>
-        <div className="rounded-lg border border-metal-hairline bg-white p-2.5 text-center">
+        <div className="rounded-lg border border-metal-hairline bg-metal-canvas p-2.5 text-center">
           <ClipboardCheck className="mx-auto h-4 w-4 text-water-ocean" aria-hidden="true" />
           <div className="mt-1.5 font-display text-[11px] font-bold text-water-abyss">
             Quality C&amp;Q
@@ -191,7 +200,7 @@ export function CrossFunctionalDiagram() {
             FAT/SAT/IQ/OQ Review
           </div>
         </div>
-        <div className="rounded-lg border border-metal-hairline bg-white p-2.5 text-center">
+        <div className="rounded-lg border border-metal-hairline bg-metal-canvas p-2.5 text-center">
           <CheckCircle2 className="mx-auto h-4 w-4 text-water-ocean" aria-hidden="true" />
           <div className="mt-1.5 font-display text-[11px] font-bold text-water-abyss">
             CSV &amp; EBR

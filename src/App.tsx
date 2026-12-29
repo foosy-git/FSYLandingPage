@@ -8,8 +8,6 @@ import {
   Play,
 } from 'lucide-react';
 import {
-  CAPABILITIES,
-  CROSS_FUNCTIONAL_PILLARS,
   EXPERIENCE_TIMELINE,
   PHILOSOPHY_PILLARS,
   PROFILE,
@@ -71,7 +69,7 @@ export function App() {
             <ul className="flex items-center gap-7 text-sm font-medium text-metal-steel">
               <li>
                 <a
-                  href="#timeline"
+                  href="#experience"
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
                   Experience
@@ -83,14 +81,6 @@ export function App() {
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
                   Approach
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#capabilities"
-                  className="py-2 transition-colors hover:text-water-abyss"
-                >
-                  Capabilities
                 </a>
               </li>
               <li>
@@ -118,91 +108,68 @@ export function App() {
       </header>
 
       <main id="top" className="flex-1">
-        {/* Hero Section */}
+        {/* Hero Section: Positioning + Cross-Functional GMP Architecture Diagram */}
         <section className="relative border-b border-metal-hairline water-metal-hero">
-          <div className="mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-20 sm:pb-18 lg:pt-24 lg:pb-20">
-            <div className="max-w-4xl">
-              <div className="animate-editorial-in inline-flex flex-wrap items-center gap-2.5 rounded-full border border-metal-hairline bg-metal-surface/95 px-3.5 py-1.5 text-xs font-medium text-metal-steel shadow-sm">
-                <span className="inline-flex items-center gap-1.5 text-water-abyss font-semibold">
-                  <MapPin className="h-3.5 w-3.5 text-water-ocean" aria-hidden="true" />
-                  {PROFILE.location}
-                </span>
-                <span className="text-metal-silver" aria-hidden="true">
-                  ·
-                </span>
-                <span>{PROFILE.roleBadge}</span>
-              </div>
+          <div className="mx-auto max-w-6xl px-5 pt-14 pb-14 sm:px-8 sm:pt-18 sm:pb-16 lg:pt-20 lg:pb-18">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <div className="animate-editorial-in inline-flex flex-wrap items-center gap-2.5 rounded-full border border-metal-hairline bg-metal-surface/95 px-3.5 py-1.5 text-xs font-medium text-metal-steel shadow-sm">
+                  <span className="inline-flex items-center gap-1.5 text-water-abyss font-semibold">
+                    <MapPin className="h-3.5 w-3.5 text-water-ocean" aria-hidden="true" />
+                    {PROFILE.location}
+                  </span>
+                  <span className="text-metal-silver" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>{PROFILE.roleBadge}</span>
+                </div>
 
-              <h1
-                id="main-content"
-                tabIndex={-1}
-                className="animate-editorial-delay-1 mt-6 font-display text-4xl font-extrabold tracking-[-0.03em] text-water-abyss sm:text-5xl lg:text-[3.45rem] lg:leading-[1.09] text-balance"
-              >
-                {PROFILE.heroLead}
-              </h1>
-
-              <p className="animate-editorial-delay-2 mt-6 max-w-3xl text-base leading-relaxed text-metal-steel sm:text-lg sm:leading-relaxed">
-                {PROFILE.heroBio}
-              </p>
-
-              <div className="animate-editorial-delay-2 mt-8 flex flex-wrap items-center gap-3.5">
-                <a
-                  href={PROFILE.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-6 py-3 text-sm font-semibold text-metal-canvas shadow-metal transition-colors hover:bg-water-ocean min-h-[44px]"
+                <h1
+                  id="main-content"
+                  tabIndex={-1}
+                  className="animate-editorial-delay-1 mt-6 font-display text-4xl font-extrabold tracking-[-0.03em] text-water-abyss sm:text-5xl lg:text-[3.15rem] lg:leading-[1.09] text-balance"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
-                  <span>Connect on LinkedIn</span>
-                  <ArrowUpRight className="h-4 w-4 opacity-80" aria-hidden="true" />
-                </a>
+                  {PROFILE.heroLead}
+                </h1>
 
-                <a
-                  href="#projects"
-                  className="inline-flex items-center gap-2 rounded-full border border-metal-hairline bg-metal-surface px-5 py-3 text-sm font-semibold text-water-abyss transition-colors hover:border-water-ocean/45 hover:bg-water-foam min-h-[44px]"
-                >
-                  <Compass className="h-4 w-4 text-water-ocean" aria-hidden="true" />
-                  <span>Explore Personal Projects</span>
-                </a>
-              </div>
-            </div>
+                <p className="animate-editorial-delay-2 mt-5 max-w-2xl text-base leading-relaxed text-metal-steel sm:text-lg sm:leading-relaxed">
+                  {PROFILE.heroBio}
+                </p>
 
-            {/* 5-Pillar Cross-Functional Regulated GMP Visual Strip */}
-            <div className="mt-12 border-t border-metal-hairline pt-8">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-water-ocean">
-                Cross-Functional Regulated GMP Scope
-              </p>
-              <ul
-                className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
-                role="list"
-              >
-                {CROSS_FUNCTIONAL_PILLARS.map((pillar) => (
-                  <li
-                    key={pillar.label}
-                    className="flex items-center gap-3 rounded-xl border border-metal-hairline bg-metal-surface/95 px-3.5 py-3 shadow-sm"
+                <div className="animate-editorial-delay-2 mt-7 flex flex-wrap items-center gap-3.5">
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-6 py-3 text-sm font-semibold text-metal-canvas shadow-metal transition-colors hover:bg-water-ocean min-h-[44px]"
                   >
-                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-water-foam text-water-ocean border border-water-ocean/15">
-                      <DomainIcon icon={pillar.icon} className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-display text-sm font-bold leading-tight text-water-abyss">
-                        {pillar.label}
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-metal-steel truncate">
-                        {pillar.sublabel}
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+                    <Linkedin className="h-4 w-4" aria-hidden="true" />
+                    <span>Connect on LinkedIn</span>
+                    <ArrowUpRight className="h-4 w-4 opacity-80" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2 rounded-full border border-metal-hairline bg-metal-surface px-5 py-3 text-sm font-semibold text-water-abyss transition-colors hover:border-water-ocean/45 hover:bg-water-foam min-h-[44px]"
+                  >
+                    <Compass className="h-4 w-4 text-water-ocean" aria-hidden="true" />
+                    <span>Explore Personal Projects</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Above-the-fold Cross-Functional Regulated GMP Architecture Visual */}
+              <div className="lg:col-span-5 animate-editorial-delay-2">
+                <CrossFunctionalDiagram />
+              </div>
             </div>
 
-            {/* Executive Credibility Strip with Icons */}
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {/* Compact 3-Metric Credibility Strip */}
+            <div className="mt-10 grid gap-4 border-t border-metal-hairline pt-7 sm:grid-cols-3">
               {PROFILE.stats.map((stat, idx) => (
                 <div
                   key={stat.label}
-                  className="flex items-start gap-3.5 rounded-xl border border-metal-hairline/80 bg-metal-surface/70 px-4 py-3.5"
+                  className="flex items-start gap-3.5 rounded-xl border border-metal-hairline/80 bg-metal-surface/80 px-4 py-3.5"
                 >
                   <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-water-abyss text-sky-300">
                     <StatIcon index={idx} className="h-4 w-4" />
@@ -219,20 +186,20 @@ export function App() {
           </div>
         </section>
 
-        {/* Visual Experience Timeline (Grouped by Key Area) */}
-        <section id="timeline" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
+        {/* Unified Visual Experience Timeline (Single Source of Truth — Zero Duplication) */}
+        <section id="experience" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
                 Career Arc · 2014 – Present
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss sm:text-4xl">
-                Visual Experience Timeline
+                Experience &amp; Domain Progression
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-metal-steel sm:text-base">
-                A 12-year cross-functional progression grouped by key area—from hands-on C&amp;Q
-                protocol review and biopharma floor operations to global MES architecture and
-                Digital &amp; AI consulting leadership.
+                Grouped into four cross-functional areas—from C&amp;Q protocol review and
+                biomanufacturing floor operations to global MES architecture and Digital &amp; AI
+                consulting leadership.
               </p>
             </div>
 
@@ -247,40 +214,8 @@ export function App() {
             </a>
           </div>
 
-          {/* Desktop 4-Step Visual Progression Bar */}
-          <div
-            className="mt-10 hidden lg:grid lg:grid-cols-4 gap-4 relative"
-            aria-hidden="true"
-          >
-            <div className="absolute left-12 right-12 top-5 h-[2px] bg-gradient-to-r from-water-current via-water-ocean to-metal-hairline" />
-            {EXPERIENCE_TIMELINE.map((stage) => (
-              <div
-                key={`step-${stage.stageNumber}`}
-                className="relative flex flex-col items-start rounded-xl border border-metal-hairline bg-metal-surface p-3.5 shadow-sm"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`inline-flex h-8 w-8 items-center justify-center rounded-lg ${
-                      stage.current
-                        ? 'bg-water-abyss text-sky-300'
-                        : 'bg-water-foam text-water-ocean border border-water-ocean/15'
-                    }`}
-                  >
-                    <DomainIcon icon={stage.icon} className="h-4 w-4" />
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-water-ocean">
-                    {stage.stageNumber} · {stage.period}
-                  </span>
-                </div>
-                <div className="mt-2 font-display text-xs font-bold text-water-abyss">
-                  {stage.area}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Vertical Visual Milestone Rail */}
-          <ol className="relative mt-10 space-y-6 border-l-2 border-metal-hairline pl-7 sm:pl-9">
+          {/* Clean Single Vertical Milestone Rail */}
+          <ol className="relative mt-10 space-y-5 border-l-2 border-metal-hairline pl-7 sm:pl-9">
             {EXPERIENCE_TIMELINE.map((stage) => (
               <li key={stage.stageNumber} className="relative">
                 <span
@@ -298,7 +233,7 @@ export function App() {
                   <div className="flex flex-wrap items-center justify-between gap-2.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-xs font-semibold text-metal-silver">
-                        Stage {stage.stageNumber}
+                        {stage.stageNumber}
                       </span>
                       <span className="rounded-full bg-metal-mist px-2.5 py-0.5 text-xs font-semibold text-water-abyss border border-metal-hairline">
                         {stage.area}
@@ -318,18 +253,15 @@ export function App() {
                     </span>
                   </div>
 
-                  <h3 className="mt-3 font-display text-xl font-bold tracking-tight text-water-abyss sm:text-2xl">
+                  <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-water-abyss">
                     {stage.title}
                   </h3>
                   <p className="mt-1 text-xs font-semibold text-water-ocean sm:text-sm">
                     {stage.roleSummary}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-metal-steel">
-                    {stage.summary}
-                  </p>
 
                   <ul
-                    className="mt-4 space-y-2 border-t border-metal-hairline/80 pt-4"
+                    className="mt-3.5 space-y-2 border-t border-metal-hairline/80 pt-3.5"
                     role="list"
                   >
                     {stage.keyFocus.map((bullet) => (
@@ -411,70 +343,7 @@ export function App() {
           </div>
         </section>
 
-        {/* Cross-Functional Capabilities & Architecture Diagram */}
-        <section
-          id="capabilities"
-          className="border-b border-metal-hairline bg-metal-surface py-16 sm:py-20"
-        >
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-              <div className="lg:col-span-5 space-y-6">
-                <div>
-                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-water-ocean">
-                    Cross-Functional Capabilities
-                  </p>
-                  <h2 className="mt-2 font-display text-3xl font-bold tracking-[-0.025em] text-water-abyss">
-                    Operations, Quality Validation &amp; Industry 4.0 Depth
-                  </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-metal-steel">
-                    Bridging shop-floor manufacturing reality, commissioning &amp; qualification
-                    rigor, enterprise systems architecture, and modern AI delivery—enabling faster,
-                    audit-ready adoption across Life Sciences teams.
-                  </p>
-                </div>
-
-                <CrossFunctionalDiagram />
-              </div>
-
-              <div className="lg:col-span-7">
-                <ul className="grid gap-4 sm:grid-cols-2" role="list">
-                  {CAPABILITIES.map((cap) => (
-                    <li
-                      key={cap.title}
-                      className={`rounded-2xl border p-5 ${
-                        cap.featured
-                          ? 'sm:col-span-2 border-water-ocean/30 bg-water-foam/65 shadow-metal'
-                          : 'border-metal-hairline bg-metal-canvas'
-                      }`}
-                    >
-                      <div className="flex items-start gap-3.5">
-                        <span
-                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-                            cap.featured
-                              ? 'bg-water-abyss text-sky-300'
-                              : 'bg-metal-surface text-water-ocean border border-metal-hairline'
-                          }`}
-                        >
-                          <DomainIcon icon={cap.icon} className="h-5 w-5" />
-                        </span>
-                        <div>
-                          <h3 className="font-display text-lg font-bold tracking-tight text-water-abyss">
-                            {cap.title}
-                          </h3>
-                          <p className="mt-2 text-sm leading-relaxed text-metal-steel">
-                            {cap.detail}
-                          </p>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Ongoing Personal Projects Showcase (Final Showcase Section) */}
+        {/* Ongoing Personal Projects Showcase */}
         <section id="projects" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
@@ -655,7 +524,7 @@ export function App() {
         </section>
       </main>
 
-      {/* Footer (LinkedIn & YouTube Only — No Email, No GitHub) */}
+      {/* Footer */}
       <footer className="border-t border-metal-hairline bg-metal-surface py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 text-xs text-metal-steel sm:flex-row sm:px-8">
           <p>
