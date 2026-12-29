@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// - Collection analytics_summary (ID: 'global') -> totalViews: number, uniqueVisitors: number, totalClicks: number, referrers: map, clicks: map, devices: map, updatedAt: string (all server-maintained via firebase-admin)
+// - Collection analytics_daily (ID: YYYY-MM-DD) -> date: string, views: number, uniqueVisitors: number, clicks: number, referrers: map, updatedAt: string (all server-maintained via firebase-admin)
+// - Collection analytics_visitors (ID: YYYY-MM-DD_<sha256_prefix>) -> date: string, createdAt: string (backend-only anonymized daily hash marker)
+//
+// Access Matrix:
+// - analytics_summary/{summaryId} -> get: verified site owner only (summaryId == 'global'); list/create/update/delete: denied (server-only writes via Admin SDK)
+// - analytics_daily/{dateId} -> get/list: verified site owner only; create/update/delete: denied (server-only writes via Admin SDK)
+// - analytics_visitors/{visitorDayId} -> read/write: denied for all browser clients (backend-only via Admin SDK)
+// - all other paths -> default deny
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'shiyunn.dream@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /analytics_summary/{summaryId} {
+      allow get: if isAdmin() && summaryId == 'global';
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    match /analytics_daily/{dateId} {
+      allow get, list: if isAdmin();
+      allow create, update, delete: if false;
+    }
+
+    match /analytics_visitors/{visitorDayId} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

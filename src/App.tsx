@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -24,10 +24,21 @@ import {
   StageVisual,
   StatIcon,
 } from './components/DomainVisuals';
+import { trackOutboundClick, trackPageView } from './lib/tracker';
+
+const AnalyticsDashboard = lazy(() =>
+  import('./components/AnalyticsDashboard').then((m) => ({
+    default: m.AnalyticsDashboard,
+  })),
+);
 
 type FilterValue = 'All' | ProjectCategory;
 
 export function App() {
+  const isInsightsRoute =
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '') === '/insights';
+
   const filterCategories = useMemo<FilterValue[]>(() => {
     const unique = Array.from(new Set(PROJECTS.map((p) => p.category)));
     return ['All', ...unique];
@@ -36,6 +47,12 @@ export function App() {
   const [activeFilter, setActiveFilter] = useState<FilterValue>('All');
   const [showAllDetails, setShowAllDetails] = useState(false);
 
+  useEffect(() => {
+    if (!isInsightsRoute) {
+      trackPageView();
+    }
+  }, [isInsightsRoute]);
+
   const visibleProjects = useMemo(
     () =>
       activeFilter === 'All'
@@ -43,6 +60,20 @@ export function App() {
         : PROJECTS.filter((p) => p.category === activeFilter),
     [activeFilter],
   );
+
+  if (isInsightsRoute) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-dvh flex items-center justify-center bg-metal-canvas text-sm text-metal-steel">
+            Loading private insights…
+          </div>
+        }
+      >
+        <AnalyticsDashboard />
+      </Suspense>
+    );
+  }
 
   return (
     <div className="min-h-dvh flex flex-col bg-metal-canvas text-water-abyss">
@@ -92,6 +123,7 @@ export function App() {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackOutboundClick('linkedin-header')}
             className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-4 py-2.5 text-xs sm:text-sm font-semibold text-metal-canvas transition-colors hover:bg-water-ocean min-h-[44px]"
           >
             <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -408,6 +440,7 @@ export function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={project.accessibleCta}
+                      onClick={() => trackOutboundClick(project.id)}
                       className="block focus-visible:outline-offset-[-3px]"
                     >
                       <ProjectVisual project={project} />
@@ -450,6 +483,7 @@ export function App() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={project.accessibleCta}
+                      onClick={() => trackOutboundClick(project.id)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-water-abyss px-4 py-2 text-xs font-semibold text-metal-canvas transition-colors hover:bg-water-ocean min-h-[38px] shrink-0"
                     >
                       {isChannel && <Play className="h-3 w-3 fill-current" aria-hidden="true" />}
@@ -479,6 +513,7 @@ export function App() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackOutboundClick('linkedin-cta')}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-water-abyss transition-colors hover:bg-water-glacier min-h-[44px] shrink-0"
             >
               <Linkedin className="h-4 w-4 text-water-ocean" aria-hidden="true" />
@@ -502,6 +537,7 @@ export function App() {
                   href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackOutboundClick('linkedin-footer')}
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
                   LinkedIn
@@ -512,6 +548,7 @@ export function App() {
                   href={PROFILE.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackOutboundClick('youtube-footer')}
                   className="py-2 transition-colors hover:text-water-abyss"
                 >
                   Tell Me How (YouTube)

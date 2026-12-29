@@ -1,0 +1,102 @@
+{
+  "entities": {
+    "AnalyticsSummary": {
+      "title": "Analytics Summary",
+      "description": "Server-maintained all-time visitor, unique visitor, referrer, device, and outbound click totals for the landing page.",
+      "type": "object",
+      "properties": {
+        "totalViews": {
+          "type": "integer",
+          "description": "Total non-bot landing page views."
+        },
+        "uniqueVisitors": {
+          "type": "integer",
+          "description": "Cumulative daily unique visitors (privacy-preserving salted daily hash)."
+        },
+        "totalClicks": {
+          "type": "integer",
+          "description": "Total outbound project and LinkedIn link clicks."
+        },
+        "referrers": {
+          "type": "object",
+          "description": "Map of sanitized referrer domain keys to visit counts."
+        },
+        "clicks": {
+          "type": "object",
+          "description": "Map of project or CTA target IDs to click counts."
+        },
+        "devices": {
+          "type": "object",
+          "description": "Map of device category (desktop, mobile, tablet) to visit counts."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp of the last update."
+        }
+      },
+      "required": ["totalViews", "uniqueVisitors", "totalClicks", "updatedAt"]
+    },
+    "AnalyticsDaily": {
+      "title": "Daily Analytics",
+      "description": "Server-maintained daily rollup keyed by YYYY-MM-DD in Asia/Singapore timezone.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "Calendar date in Asia/Singapore timezone."
+        },
+        "views": {
+          "type": "integer",
+          "description": "Total page views on this date."
+        },
+        "uniqueVisitors": {
+          "type": "integer",
+          "description": "Unique visitors on this date."
+        },
+        "clicks": {
+          "type": "integer",
+          "description": "Outbound link clicks on this date."
+        },
+        "referrers": {
+          "type": "object",
+          "description": "Daily referrer breakdown."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 timestamp of the last update."
+        }
+      },
+      "required": ["date", "views", "uniqueVisitors", "clicks", "updatedAt"]
+    },
+    "AnalyticsVisitorDay": {
+      "title": "Visitor Day Deduplication Marker",
+      "description": "Backend-only anonymized daily hash marker used to deduplicate unique visitors without storing raw IP addresses.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": ["date", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/analytics_summary/{summaryId}": {
+      "schema": "AnalyticsSummary",
+      "description": "Owner-readable, server-only writable global summary document (doc ID: global)."
+    },
+    "/analytics_daily/{dateId}": {
+      "schema": "AnalyticsDaily",
+      "description": "Owner-readable, server-only writable daily analytics documents (doc ID: YYYY-MM-DD)."
+    },
+    "/analytics_visitors/{visitorDayId}": {
+      "schema": "AnalyticsVisitorDay",
+      "description": "Backend-only deduplication collection; completely inaccessible to browser clients."
+    }
+  }
+}

@@ -18,5 +18,11 @@ coverage/
 /postcss.config.js
 /README.md
 /bun.lock
+/firestore.rules
+/firebase-blueprint.json
+/.firebaserc
 !dist/
 !dist/**
+!node_modules/
+!node_modules/**
+!firebase-applet-config.json
