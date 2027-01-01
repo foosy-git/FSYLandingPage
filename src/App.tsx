@@ -506,8 +506,8 @@ export function App() {
                 Let&apos;s Connect
               </p>
               <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug tracking-[-0.02em] text-white">
-                Open to part-time consulting and collaboration in integrated AI/digital solution
-                development, as well as manufacturing systems deployment and reporting.
+                Open to part-time consulting in integrated AI/digital solution development and
+                manufacturing systems deployment.
               </h2>
             </div>
 
