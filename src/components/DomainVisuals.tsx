@@ -55,13 +55,13 @@ export function HeroIsometricVisual() {
   const layers = [
     {
       num: '04',
-      title: 'AI & Data Reporting',
+      title: 'AI, Digital and Data Solutions Development',
       sub: 'Targeted AI · KPI Dashboards',
       dot: 'bg-water-current',
     },
     {
       num: '03',
-      title: 'Digital Solutions',
+      title: 'Manufacturing Systems Deployment and Support',
       sub: 'MES · EBR · SAP · DCS',
       dot: 'bg-water-abyss',
     },
@@ -92,26 +92,26 @@ export function HeroIsometricVisual() {
         />
 
         {/* Crisp left-aligned value-stream legend in the open left space */}
-        <div className="absolute inset-y-0 left-0 flex flex-col justify-between p-4 sm:p-6 max-w-[54%]">
+        <div className="absolute inset-y-0 left-0 flex flex-col justify-between p-3.5 sm:p-5 max-w-[49%]">
           <span className="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-water-ocean">
             Value Stream
           </span>
 
-          <ol className="space-y-3 sm:space-y-3.5 text-left" reversed>
+          <ol className="space-y-2 sm:space-y-2.5 text-left" reversed>
             {layers.map((layer) => (
-              <li key={layer.num} className="flex items-start gap-2.5">
+              <li key={layer.num} className="flex items-start gap-2">
                 <span
                   className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${layer.dot}`}
                   aria-hidden="true"
                 />
                 <div className="text-left">
-                  <div className="font-display text-xs sm:text-sm font-bold leading-tight text-water-abyss">
-                    <span className="font-mono text-[11px] text-water-ocean mr-1.5">
+                  <div className="font-display text-[11px] sm:text-[13px] font-bold leading-snug text-water-abyss">
+                    <span className="font-mono text-[10px] sm:text-[11px] text-water-ocean mr-1">
                       {layer.num}
                     </span>
                     {layer.title}
                   </div>
-                  <div className="text-[11px] text-metal-steel leading-snug">
+                  <div className="text-[10px] sm:text-[11px] text-metal-steel leading-snug">
                     {layer.sub}
                   </div>
                 </div>
