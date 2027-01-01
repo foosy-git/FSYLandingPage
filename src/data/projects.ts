@@ -68,7 +68,7 @@ export const PROFILE = {
   heroLead:
     'Bridging biopharma operations, quality validation, and practical digital solutions.',
   heroBio:
-    '12+ years turning complex GMP workflows and C&Q rigor into scalable digital solutions, automated data reporting, and targeted AI.',
+    '12+ years turning complex GMP business processes and C&Q rigor into scalable enterprise digital and AI solutions.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
   stats: [
