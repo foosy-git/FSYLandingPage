@@ -56,7 +56,7 @@ export function HeroIsometricVisual() {
     {
       num: '04',
       title: 'AI, Digital and Data Solutions Development',
-      sub: 'Targeted AI · KPI Dashboards',
+      sub: 'Integrated AI solutions and KPI reporting',
       dot: 'bg-water-current',
     },
     {

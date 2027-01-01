@@ -501,12 +501,13 @@ export function App() {
         {/* 5. Closing LinkedIn-Only Contact Callout */}
         <section className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 sm:pb-16">
           <div className="abyss-water-banner rounded-3xl border border-metal-silver/20 px-6 py-9 text-metal-canvas sm:px-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="max-w-xl">
+            <div className="max-w-2xl">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
                 Let&apos;s Connect
               </p>
-              <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
-                Open to AI &amp; Digital Solutions, Data Reporting &amp; Advisory
+              <h2 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug tracking-[-0.02em] text-white">
+                Open to part-time consulting and collaboration in integrated AI/digital solution
+                development, as well as manufacturing systems deployment and reporting.
               </h2>
             </div>
 
