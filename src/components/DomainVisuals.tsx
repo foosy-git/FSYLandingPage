@@ -133,7 +133,7 @@ export function HeroIsometricVisual() {
  */
 export function StageVisual({ stage }: { stage: CareerStage }) {
   return (
-    <div className="relative aspect-[16/10] w-full overflow-clip bg-[#F4F7FB] border-b border-metal-hairline/75">
+    <div className="relative aspect-[3/2] w-full shrink-0 overflow-clip bg-[#F4F7FB] border-b border-metal-hairline/75">
       <img
         src={stage.imageSrc}
         alt={stage.imageAlt}
@@ -141,7 +141,7 @@ export function StageVisual({ stage }: { stage: CareerStage }) {
         height={640}
         loading="lazy"
         decoding="async"
-        className="h-full w-full object-cover block"
+        className="absolute inset-0 h-full w-full object-cover block"
       />
       {stage.current && (
         <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1.5 rounded-full bg-water-abyss/90 backdrop-blur px-2.5 py-0.5 font-mono text-[10px] font-semibold text-sky-200 border border-white/15">
