@@ -167,6 +167,7 @@ export function App() {
                     href={PROFILE.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackOutboundClick('linkedin-hero')}
                     className="inline-flex items-center gap-2 rounded-full bg-water-abyss px-5 py-3 text-sm font-semibold text-metal-canvas shadow-metal transition-colors hover:bg-water-ocean min-h-[44px]"
                   >
                     <Linkedin className="h-4 w-4" aria-hidden="true" />
@@ -505,7 +506,7 @@ export function App() {
                 Let&apos;s Connect
               </p>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
-                Open to Digital &amp; AI Advisory &amp; Industry Exchange
+                Open to Digital Solutions, Data Reporting &amp; Advisory
               </h2>
             </div>
 

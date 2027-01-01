@@ -6,7 +6,6 @@ import {
   Layers,
   MapPin,
   PlayCircle,
-  Sparkles,
 } from 'lucide-react';
 import type {
   CareerStage,
@@ -44,25 +43,26 @@ export function StatIcon({
 }) {
   if (index === 0) return <Award className={className} aria-hidden="true" />;
   if (index === 1) return <Globe className={className} aria-hidden="true" />;
-  return <Sparkles className={className} aria-hidden="true" />;
+  return <BarChart3 className={className} aria-hidden="true" />;
 }
 
 /**
- * Simpler, calmer Water & Metal Hero visual with crisp left-aligned labels
- * positioned in the open whitespace beside the 4 ascending sculptural layers.
+ * Contextual Water & Metal Hero visual linking Biopharma Operations,
+ * Digital Solutions (MES/EBR), and Data Reporting dashboards with a
+ * crisp left-aligned value-stream legend.
  */
 export function HeroIsometricVisual() {
   const layers = [
     {
       num: '04',
-      title: 'Industry 4.0 & AI',
-      sub: 'KPIs & Pragmatic AI',
+      title: 'Data Reporting & AI',
+      sub: 'KPI Dashboards · Targeted AI',
       dot: 'bg-water-current',
     },
     {
       num: '03',
-      title: 'Digital Systems',
-      sub: 'MES · SAP · DCS',
+      title: 'Digital Solutions',
+      sub: 'MES · EBR · SAP · DCS',
       dot: 'bg-water-abyss',
     },
     {
@@ -83,10 +83,10 @@ export function HeroIsometricVisual() {
     <div className="relative overflow-clip rounded-2xl border border-metal-hairline bg-metal-surface p-2.5 sm:p-3 shadow-metal">
       <div className="relative overflow-clip rounded-xl bg-[#F4F7FB] aspect-[4/3]">
         <img
-          src="/images/hero-simple-gmp.jpg"
-          alt="Minimalist Water and Metal 3D sculpture of four ascending brushed-steel and deep-navy glass plates crowned by an ocean-blue crystal prism"
+          src="/images/hero-biopharma-stream.jpg"
+          alt="3D isometric illustration connecting a stainless-steel pharmaceutical bioreactor to a cleanroom MES workflow tablet and a frosted-glass KPI data reporting dashboard"
           width={1152}
-          height={860}
+          height={864}
           fetchPriority="high"
           className="h-full w-full object-cover block"
         />
@@ -120,7 +120,7 @@ export function HeroIsometricVisual() {
           </ol>
 
           <span className="font-mono text-[10px] text-metal-steel">
-            Regulated GMP · Floor to AI
+            Regulated GMP · Floor to Insights
           </span>
         </div>
       </div>
@@ -137,8 +137,8 @@ export function StageVisual({ stage }: { stage: CareerStage }) {
       <img
         src={stage.imageSrc}
         alt={stage.imageAlt}
-        width={760}
-        height={567}
+        width={960}
+        height={640}
         loading="lazy"
         decoding="async"
         className="h-full w-full object-cover block"

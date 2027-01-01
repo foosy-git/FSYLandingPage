@@ -62,18 +62,19 @@ export const PROFILE = {
   name: 'Shi Yun Foo',
   monogram: 'SYF',
   location: 'Singapore',
-  roleBadge: 'Life Sciences Digital & AI Consultant',
-  headline: 'Digital & AI Value Stream · Bridging Business & Technology · Industry 4.0',
+  roleBadge: 'Life Sciences Digital Solutions, Data & AI',
+  headline:
+    'Digital Solutions & Data Reporting · Bridging Business & Technology · Industry 4.0',
   heroLead:
-    'Bridging biopharma operations, quality validation, and pragmatic AI.',
+    'Bridging biopharma operations, quality validation, and practical digital solutions.',
   heroBio:
-    '12+ years turning complex GMP workflows, C&Q rigor, and enterprise data into scalable, user-ready digital solutions.',
+    '12+ years turning complex GMP workflows and C&Q rigor into scalable digital solutions, automated data reporting, and targeted AI.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
   stats: [
     { value: '12+ Yrs', label: 'Regulated GMP' },
     { value: 'SG · US · EU', label: 'Global Programs' },
-    { value: '4 Layers', label: 'Floor to AI' },
+    { value: '4 Layers', label: 'Floor to Insights' },
   ],
 } as const;
 
@@ -106,7 +107,7 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     visualKey: 'quality-validation',
     imageSrc: '/images/stage-validation-iso.jpg',
     imageAlt:
-      '3D isometric brushed titanium C&Q qualification clipboard, calibration gauge, and ocean-blue verification shield',
+      '3D isometric brushed stainless-steel C&Q qualification protocol clipboard with verified checkmarks, calibrated pressure gauge, and QA approval badge',
     chips: ['C&Q Review', 'VRB Lead', 'Audit SME'],
     details: [
       'Provided QA oversight and reviewed Commissioning & Qualification (C&Q) protocols and deliverables across greenfield Biotech & brownfield API utilities and equipment.',
@@ -122,7 +123,7 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     visualKey: 'systems',
     imageSrc: '/images/stage-mes-iso.jpg',
     imageAlt:
-      '3D isometric cleanroom MES touch terminal connected by blue optical conduits to enterprise server modules',
+      '3D isometric cleanroom MES touchscreen showing electronic batch workflow connected to enterprise SAP and DCS modules',
     chips: ['POMSnet', 'Opcenter', 'SAP–DCS'],
     details: [
       'Oversaw 24×7 L1/L2 manufacturing IT support across API & Biologics plants plus US/EU POMSnet rollout and SAP (MM/WM/QM/PP) cut-over readiness.',
@@ -133,16 +134,16 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     id: 'stage-04',
     stageNumber: '04',
     period: '2023 – Present',
-    title: 'Digital & AI Consulting',
+    title: 'Digital Solutions & Reporting',
     roleShort: 'Independent · Consulting Manager',
     current: true,
     visualKey: 'industry40',
-    imageSrc: '/images/stage-ai-iso.jpg',
+    imageSrc: '/images/stage-digital-reporting.jpg',
     imageAlt:
-      '3D isometric frosted-glass analytics tablet with ascending navy and ocean-blue KPI bars and floating AI crystal prism',
-    chips: ['AI & KPIs', 'Multi-Site MES', 'CSV'],
+      '3D isometric executive analytics monitor and tablet displaying KPI data reporting charts and practical digital workflow dashboards',
+    chips: ['Digital Solutions', 'Data Reporting', 'CSV & AI'],
     details: [
-      'Drove cross-functional digitization and automated KPI reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
+      'Delivered practical digital solutions and automated KPI data reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
       'Led multi-product POMSnet & Siemens Opcenter deployments, Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship.',
     ],
   },
@@ -165,7 +166,7 @@ export const PHILOSOPHY_PILLARS = [
     step: '03',
     title: 'Automate',
     icon: 'automate' as PhilosophyIconKey,
-    caption: 'Scale with validated pipelines and pragmatic AI.',
+    caption: 'Scale with practical digital solutions, data reporting, and targeted AI.',
   },
 ] as const;
 
@@ -240,7 +241,7 @@ export const PROJECTS: ProjectItem[] = [
     ctaLabel: 'Watch',
     accessibleCta: 'Watch Tell Me How on YouTube',
     domainLabel: 'youtube.com/@TellMeHowLeh',
-    tags: ['155+ Shorts', '11K+ Views', 'AI Workflows'],
+    tags: ['155+ Shorts', '11K+ Views', 'Automated Workflows'],
     visual: 'tellmehow',
   },
 ];
