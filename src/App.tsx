@@ -506,7 +506,7 @@ export function App() {
                 Let&apos;s Connect
               </p>
               <h2 className="mt-1.5 font-display text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-white">
-                Open to Digital Solutions, Data Reporting &amp; Advisory
+                Open to AI &amp; Digital Solutions, Data Reporting &amp; Advisory
               </h2>
             </div>
 

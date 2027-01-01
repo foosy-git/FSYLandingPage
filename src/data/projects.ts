@@ -62,13 +62,13 @@ export const PROFILE = {
   name: 'Shi Yun Foo',
   monogram: 'SYF',
   location: 'Singapore',
-  roleBadge: 'Life Sciences Digital Solutions, Data & AI',
+  roleBadge: 'Life Sciences AI, Digital Solutions & Data',
   headline:
-    'Digital Solutions & Data Reporting · Bridging Business & Technology · Industry 4.0',
+    'AI & Digital Solutions · Data Reporting · Bridging Business & Technology',
   heroLead:
-    'Bridging biopharma operations, quality validation, and practical digital solutions.',
+    'Bridging biopharma operations, quality validation, and practical AI & Digital solutions.',
   heroBio:
-    '12+ years turning complex GMP business processes and C&Q rigor into scalable enterprise digital and AI solutions.',
+    '12+ years turning complex GMP business processes and C&Q rigor into scalable enterprise AI and Digital solutions.',
   linkedinUrl: 'https://www.linkedin.com/in/shiyunfoo/',
   youtubeUrl: 'https://www.youtube.com/@TellMeHowLeh',
   stats: [
@@ -134,16 +134,16 @@ export const EXPERIENCE_TIMELINE: CareerStage[] = [
     id: 'stage-04',
     stageNumber: '04',
     period: '2023 – Present',
-    title: 'Digital Solutions & Reporting',
+    title: 'AI, Digital & Data Reporting',
     roleShort: 'Independent · Consulting Manager',
     current: true,
     visualKey: 'industry40',
     imageSrc: '/images/stage-digital-reporting.jpg',
     imageAlt:
       '3D isometric executive analytics monitor and tablet displaying KPI data reporting charts and practical digital workflow dashboards',
-    chips: ['Digital Solutions', 'Data Reporting', 'CSV & AI'],
+    chips: ['AI & Digital', 'Data Reporting', 'CSV'],
     details: [
-      'Delivered practical digital solutions and automated KPI data reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
+      'Delivered practical AI and Digital solutions alongside automated KPI data reporting across MFG, ENG, QA, QC, BEX, MSAT, and SCM.',
       'Led multi-product POMSnet & Siemens Opcenter deployments, Full EBR (MES–SAP–DeltaV / OISPI) qualification, CSV strategy, and team mentorship.',
     ],
   },
@@ -166,7 +166,8 @@ export const PHILOSOPHY_PILLARS = [
     step: '03',
     title: 'Automate',
     icon: 'automate' as PhilosophyIconKey,
-    caption: 'Scale with practical digital solutions, data reporting, and targeted AI.',
+    caption:
+      'Scale with practical AI and Digital solutions alongside automated data reporting.',
   },
 ] as const;
 

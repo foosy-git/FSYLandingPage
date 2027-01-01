@@ -55,8 +55,8 @@ export function HeroIsometricVisual() {
   const layers = [
     {
       num: '04',
-      title: 'Data Reporting & AI',
-      sub: 'KPI Dashboards · Targeted AI',
+      title: 'AI & Data Reporting',
+      sub: 'Targeted AI · KPI Dashboards',
       dot: 'bg-water-current',
     },
     {
